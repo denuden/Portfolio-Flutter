@@ -88,6 +88,18 @@ flutter:
     - assets/personal/denuspend/budget-insights.png
     - assets/personal/denuspend/budget-went-wrong.png
     - assets/personal/denuspend/demo.mp4
+    - assets/personal/denuanime/home-people-carousel.png
+    - assets/personal/denuanime/home-recommendations.png
+    - assets/personal/denuanime/home-recents.png
+    - assets/personal/denuanime/explore.png
+    - assets/personal/denuanime/explore-filter.png
+    - assets/personal/denuanime/favorites-list.png
+    - assets/personal/denuanime/favorites-grid.png
+    - assets/personal/denuanime/anime-details.png
+    - assets/personal/denuanime/character-details.png
+    - assets/personal/denuanime/person-details.png
+    - assets/personal/denuanime/landing.png
+    - assets/personal/denuanime/login.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -62,7 +62,6 @@ class FooterSection extends StatelessWidget {
                       color: AppColors.slate,
                     ),
                   ),
-                  Spacer(),
                   //* Right
                   Text.rich(
                     TextSpan(

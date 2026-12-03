@@ -6,6 +6,7 @@ import 'package:portfolio/asset/info.dart';
 import 'package:portfolio/theme/theme.dart';
 import 'package:portfolio/widgets/work_pill.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
 /// Gallery items are plain asset paths; a video is told apart by its extension.
@@ -28,6 +29,8 @@ void showGalleryDialog(
   required List<String> skills,
   required List<String> imageAssets,
   String? codeUrl,
+  String? creditLabel,
+  String? creditUrl,
   bool isWebAsset = false,
 }) {
   showDialog(
@@ -39,6 +42,8 @@ void showGalleryDialog(
         skills: skills,
         imageAssets: imageAssets,
         codeUrl: codeUrl,
+        creditLabel: creditLabel,
+        creditUrl: creditUrl,
         isWebAsset: isWebAsset,
       );
       // The blur is costly on phone browsers, so it is desktop only.
@@ -57,6 +62,11 @@ class GalleryDialog extends StatefulWidget {
   final List<String> skills;
   final List<String> imageAssets;
   final String? codeUrl;
+
+  /// Optional credit link shown under the description, e.g. the API a
+  /// project's data comes from.
+  final String? creditLabel;
+  final String? creditUrl;
   final bool isWebAsset;
   const GalleryDialog({
     super.key,
@@ -65,6 +75,8 @@ class GalleryDialog extends StatefulWidget {
     required this.skills,
     required this.imageAssets,
     this.codeUrl,
+    this.creditLabel,
+    this.creditUrl,
     required this.isWebAsset,
   });
 
@@ -378,6 +390,21 @@ class _GalleryDialogState extends State<GalleryDialog> {
             widget.description,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
+          if (widget.creditLabel != null && widget.creditUrl != null) ...[
+            const SizedBox(height: 6),
+            TextButton.icon(
+              onPressed: () => launchUrl(Uri.parse(widget.creditUrl!)),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.amber,
+                padding: EdgeInsets.zero,
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              iconAlignment: IconAlignment.end,
+              icon: const Icon(Icons.open_in_new, size: 14),
+              label: Text(widget.creditLabel!),
+            ),
+          ],
           const SizedBox(height: 14),
           Wrap(
             spacing: 6,
@@ -387,14 +414,13 @@ class _GalleryDialogState extends State<GalleryDialog> {
             ],
           ),
           const SizedBox(height: 20),
-          TextButton(
-            onPressed: () {
-              //TODO
-            },
-            child: Text('Code'),
-          ),
-
-          const SizedBox(height: 20),
+          if (widget.codeUrl != null) ...[
+            TextButton(
+              onPressed: () => launchUrl(Uri.parse(widget.codeUrl!)),
+              child: Text('Code'),
+            ),
+            const SizedBox(height: 20),
+          ],
 
           Wrap(
             spacing: 8,

@@ -30,23 +30,35 @@ const personalProjects = [
       'personal/denuspend/demo.mp4',
     ],
     codeUrl: 'https://github.com/denuden/DenuSpend',
+    creditLabel: null,
+    creditUrl: null,
   ),
 
   (
     title: "DenuAnime (Flutter)",
     summary:
-        "My anime app rebuilt in Flutter with Bloc and Dio, plus Firebase email sign-in, skeleton loading and pull to refresh.",
+        "Browse top anime and voice actors, search and filter by genre, and save favorites that sync in real time with Firebase.",
     details:
-        "My Compose anime app rebuilt in Flutter to learn the framework properly. Cubits scoped per screen so opening one anime from another never shows stale data, a repository layer over Dio, and a sealed loading/data/error state for every request. Adds email sign-in with Firebase Auth, skeleton loading screens and pull to refresh.",
-    cardSkills: ['BLOC', 'DIO', 'FIREBASE'],
-    gallerySkills: ['FLUTTER', 'BLOC / CUBIT', 'DIO', 'FIREBASE AUTH'],
+        "An anime discovery app built in Flutter. Browse top anime, recommendations and popular voice actors, search and filter by genre, and open full details for any anime, character or person. Sign in with email and save favorites that sync in real time with Firestore. Built with Cubit (Bloc) for state management, Dio for networking and Firebase Auth.",
+    cardSkills: ['BLOC', 'DIO', 'FIRESTORE'],
+    gallerySkills: ['FLUTTER', 'BLOC / CUBIT', 'DIO', 'FIREBASE AUTH', 'FIRESTORE'],
     images: [
-      'placeholder/placeholder_screen_3.png',
-      'placeholder/placeholder_screen_4.png',
-      'placeholder/placeholder_screen_1.png',
-      'placeholder/placeholder_screen_2.png',
+      'personal/denuanime/home-people-carousel.png',
+      'personal/denuanime/home-recommendations.png',
+      'personal/denuanime/home-recents.png',
+      'personal/denuanime/explore.png',
+      'personal/denuanime/explore-filter.png',
+      'personal/denuanime/favorites-list.png',
+      'personal/denuanime/favorites-grid.png',
+      'personal/denuanime/anime-details.png',
+      'personal/denuanime/character-details.png',
+      'personal/denuanime/person-details.png',
+      'personal/denuanime/landing.png',
+      'personal/denuanime/login.png',
     ],
     codeUrl: 'https://github.com/denuden/DenuAnime-Flutter',
+    creditLabel: 'Data from Tenrai API',
+    creditUrl: 'https://api.tenrai.org/documentation',
   ),
 ];
 

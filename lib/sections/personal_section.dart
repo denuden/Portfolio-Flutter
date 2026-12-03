@@ -169,6 +169,8 @@ class PersonalSection extends StatelessWidget {
             skills: project.gallerySkills,
             imageAssets: project.images,
             codeUrl: project.codeUrl,
+            creditLabel: project.creditLabel,
+            creditUrl: project.creditUrl,
           ),
           onClickViewCode: () => launchUrl(Uri.parse(project.codeUrl)),
         ),
