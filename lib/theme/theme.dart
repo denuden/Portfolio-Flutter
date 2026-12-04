@@ -77,9 +77,15 @@ class AppLayout {
   static bool isMobile(BuildContext context) =>
       MediaQuery.sizeOf(context).width < mobileBreakpoint;
 
+  /// The nav bar needs more room than the page layout: below this width the
+  /// six links no longer fit, so it switches to the hamburger + drawer.
+  static bool isCompactNav(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < navBreakpoint;
+
   static const maxContentWidth = 1080.0; // .wrap max-width
   static const gutter = 28.0; // .wrap horizontal padding
   static const mobileBreakpoint = 860.0; // @media (max-width: 860px)
+  static const navBreakpoint = 1000.0;
 
   static const sectionPaddingY = 80.0; // section { padding: 80px 0 }
   static const heroPaddingTop = 52.0;

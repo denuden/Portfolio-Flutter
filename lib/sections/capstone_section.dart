@@ -31,10 +31,10 @@ class _CapstoneSectionState extends State<CapstoneSection> {
         'IRCITE 2023',
       ],
       imageAssets: [
-        'placeholder/placeholder_web_1.png',
-        'placeholder/placeholder_web_2.png',
-        'placeholder/placeholder_web_3.png',
-        'placeholder/placeholder_web_4.png',
+        'assets/placeholder/placeholder_web_1.png',
+        'assets/placeholder/placeholder_web_2.png',
+        'assets/placeholder/placeholder_web_3.png',
+        'assets/placeholder/placeholder_web_4.png',
       ],
       isWebAsset: true,
     );
@@ -121,7 +121,7 @@ class _CapstoneSectionState extends State<CapstoneSection> {
                     ClipRRect(
                       borderRadius: BorderRadiusGeometry.circular(10),
                       child: Image.asset(
-                        'placeholder/placeholder_web_1.png',
+                        'assets/placeholder/placeholder_web_1.png',
                         fit: BoxFit.cover,
                         alignment: Alignment.topCenter,
                         errorBuilder: (context, error, stackTrace) =>

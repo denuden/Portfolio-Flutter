@@ -6,7 +6,14 @@ import 'package:portfolio/widgets/hero_skill_chip.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key});
+  const HeroSection({
+    super.key,
+    required this.onViewWork,
+    required this.onGetInTouch,
+  });
+
+  final VoidCallback onViewWork;
+  final VoidCallback onGetInTouch;
 
   @override
   Widget build(BuildContext context) {
@@ -82,9 +89,12 @@ class HeroSection extends StatelessWidget {
           spacing: 14,
           runSpacing: 12,
           children: [
-            FilledButton(onPressed: () {}, child: Text('View my work')),
+            FilledButton(onPressed: onViewWork, child: Text('View my work')),
 
-            OutlinedButton(onPressed: () {}, child: Text('Get in touch')),
+            OutlinedButton(
+              onPressed: onGetInTouch,
+              child: Text('Get in touch'),
+            ),
           ],
         ),
 
@@ -181,7 +191,7 @@ class HeroSection extends StatelessWidget {
                   child: SvgPicture.asset(
                     width: 230,
                     height: 460,
-                    'assets/images/Phone.svg',
+                    'assets/images/phone.svg',
                   ),
                 ),
               ),

@@ -156,18 +156,7 @@ class FooterSection extends StatelessWidget {
     return Row(
       spacing: 20,
       children: [
-        TextButton(
-          onPressed: () {},
-          child: Text(
-            'Resume',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontSize: 14,
-              color: AppColors.ink,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-
+        // TODO: add a Resume link here once there's a PDF to point to.
         TextButton(
           onPressed: () {
             launchUrl(Uri.parse("https://github.com/denuden"));
@@ -187,7 +176,7 @@ class FooterSection extends StatelessWidget {
             launchUrl(Uri.parse("https://www.linkedin.com/in/denuden/"));
           },
           child: Text(
-            'LinkedLn',
+            'LinkedIn',
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 14,
               color: AppColors.ink,

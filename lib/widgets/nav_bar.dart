@@ -20,7 +20,7 @@ class NavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isMobile = AppLayout.isMobile(context);
+    final isMobile = AppLayout.isCompactNav(context);
 
     return AnimatedContainer(
       decoration: BoxDecoration(
