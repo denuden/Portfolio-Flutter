@@ -29,6 +29,7 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: lightMode,
       home: HomePage(),
+      title: "Von Denuelle Tandoc · Android & Flutter Developer",
     );
   }
 }

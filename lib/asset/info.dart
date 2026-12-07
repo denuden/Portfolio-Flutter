@@ -2,6 +2,9 @@
 /// while the video loads. Key is the video asset path.
 const videoPosters = {
   'assets/personal/denuspend/demo.mp4': 'assets/personal/denuspend/home.png',
+  // First frame of the video itself, so the thumbnail matches what plays.
+  'assets/capstone/scheducator/demo.mp4':
+      'assets/capstone/scheducator/demo-poster.png',
 };
 
 const personalProjects = [

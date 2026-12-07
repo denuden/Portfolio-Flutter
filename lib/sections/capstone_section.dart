@@ -4,6 +4,25 @@ import 'package:portfolio/widgets/content_wrap.dart';
 import 'package:portfolio/widgets/dialog/gallery_dialog.dart';
 import 'package:portfolio/widgets/work_pill.dart';
 
+/// Scheducator gallery, in order. The first one is the cover. The video goes
+/// last so the gallery opens on a screenshot and the video only downloads
+/// when someone reaches it.
+const _capstoneImages = [
+  'assets/capstone/scheducator/schedule-builder.png',
+  'assets/capstone/scheducator/overview.png',
+  'assets/capstone/scheducator/subjects.png',
+  'assets/capstone/scheducator/class-program-pdf.png',
+  'assets/capstone/scheducator/manage-users.png',
+  'assets/capstone/scheducator/manage-rooms.png',
+  'assets/capstone/scheducator/login.png',
+  'assets/capstone/scheducator/demo.mp4',
+];
+
+final _screenshotCount = _capstoneImages
+    .where((asset) => !isVideoAsset(asset))
+    .length;
+final _videoCount = _capstoneImages.where(isVideoAsset).length;
+
 class CapstoneSection extends StatefulWidget {
   const CapstoneSection({super.key});
 
@@ -30,12 +49,7 @@ class _CapstoneSectionState extends State<CapstoneSection> {
         'CAPSTONE RESEARCH',
         'IRCITE 2023',
       ],
-      imageAssets: [
-        'assets/placeholder/placeholder_web_1.png',
-        'assets/placeholder/placeholder_web_2.png',
-        'assets/placeholder/placeholder_web_3.png',
-        'assets/placeholder/placeholder_web_4.png',
-      ],
+      imageAssets: _capstoneImages,
       isWebAsset: true,
     );
   }
@@ -121,7 +135,7 @@ class _CapstoneSectionState extends State<CapstoneSection> {
                     ClipRRect(
                       borderRadius: BorderRadiusGeometry.circular(10),
                       child: Image.asset(
-                        'assets/placeholder/placeholder_web_1.png',
+                        _capstoneImages.first,
                         fit: BoxFit.cover,
                         alignment: Alignment.topCenter,
                         errorBuilder: (context, error, stackTrace) =>
@@ -178,7 +192,11 @@ class _CapstoneSectionState extends State<CapstoneSection> {
                     color: AppColors.darkPill,
                   ),
                   child: Text(
-                    '4 screenshots',
+                    [
+                      '$_screenshotCount screenshots',
+                      if (_videoCount > 0)
+                        '$_videoCount ${_videoCount == 1 ? 'video' : 'videos'}',
+                    ].join(' · '),
                     style: AppText.mono.copyWith(
                       fontSize: 10.5,
                       color: Colors.white,
