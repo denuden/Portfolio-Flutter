@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -18,20 +19,64 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Mobile app developer. Native Android by trade, Flutter by choice. 3 years shipping production Android apps in Kotlin and Jetpack Compose.">
+  <meta name="theme-color" content="#F4F5F1">
+
+  <!-- Link previews (LinkedIn, Messenger, Facebook, X, Slack) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://denuden.vercel.app/">
+  <meta property="og:title" content="Von Denuelle Tandoc · Android & Flutter Developer">
+  <meta property="og:description" content="Native Android by trade, Flutter by choice. 3 years shipping production Android apps in Kotlin and Jetpack Compose.">
+  <meta property="og:image" content="https://denuden.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Von Denuelle Tandoc, Android and Flutter developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Von Denuelle Tandoc · Android & Flutter Developer">
+  <meta name="twitter:description" content="Native Android by trade, Flutter by choice. 3 years shipping production Android apps in Kotlin and Jetpack Compose.">
+  <meta name="twitter:image" content="https://denuden.vercel.app/og-image.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="portfolio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Von Denuelle">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" href="favicon.png" />
 
-  <title>portfolio</title>
+  <title>Von Denuelle Tandoc · Android & Flutter Developer</title>
   <link rel="manifest" href="manifest.json">
+
+  <!-- Loading screen: shown until Flutter draws its first frame -->
+  <style>
+    html, body { margin: 0; background: #F4F5F1; }
+    #loader {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px;
+      background: #F4F5F1; transition: opacity .3s ease;
+    }
+    #loader.hide { opacity: 0; pointer-events: none; }
+    #loader .mark {
+      width: 56px; height: 56px; border-radius: 17px;
+      background: linear-gradient(135deg, #1F6F78, #F2A93B);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font: 700 24px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: -0.5px; animation: pulse 1.4s ease-in-out infinite;
+    }
+    #loader .bar { width: 96px; height: 3px; border-radius: 3px; background: #E1E3DC; overflow: hidden; }
+    #loader .bar::after {
+      content: ""; display: block; width: 40%; height: 100%; border-radius: 3px;
+      background: #1F6F78; animation: slide 1.1s ease-in-out infinite;
+    }
+    @keyframes pulse { 50% { transform: scale(.94); opacity: .85; } }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-reduced-motion: reduce) {
+      #loader .mark, #loader .bar::after { animation: none; }
+    }
+  </style>
 </head>
+
 <body>
   <!--
     You can customize the "flutter_bootstrap.js" script.
@@ -41,6 +86,20 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <div id="loader" aria-label="Loading">
+    <div class="mark">VD</div>
+    <div class="bar"></div>
+  </div>
+  <script>
+    // Flutter fires this once the app is on screen; fade the loader out then.
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('loader');
+      if (!loader) return;
+      loader.classList.add('hide');
+      setTimeout(function () { loader.remove(); }, 400);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
+
 </html>

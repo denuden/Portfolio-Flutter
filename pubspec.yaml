@@ -100,6 +100,15 @@ flutter:
     - assets/personal/denuanime/person-details.png
     - assets/personal/denuanime/landing.png
     - assets/personal/denuanime/login.png
+    - assets/capstone/scheducator/schedule-builder.png
+    - assets/capstone/scheducator/overview.png
+    - assets/capstone/scheducator/subjects.png
+    - assets/capstone/scheducator/class-program-pdf.png
+    - assets/capstone/scheducator/manage-users.png
+    - assets/capstone/scheducator/manage-rooms.png
+    - assets/capstone/scheducator/login.png
+    - assets/capstone/scheducator/demo.mp4
+    - assets/capstone/scheducator/demo-poster.png
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
