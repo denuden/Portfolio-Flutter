@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'package:portfolio/asset/info.dart';
 import 'package:portfolio/theme/theme.dart';
+import 'package:portfolio/widgets/dialog/video_fullscreen.dart';
 import 'package:portfolio/widgets/work_pill.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -267,6 +268,7 @@ class _GalleryDialogState extends State<GalleryDialog> {
                               posterAsset: videoPosters[asset],
                               posterCacheWidth: stageCacheWidth,
                               isActive: index == _currentPage,
+                              fitToVideo: isWebAsset,
                             )
                           : Image.asset(
                               asset,
@@ -590,17 +592,25 @@ class _VideoThumbnail extends StatelessWidget {
 ///   it or restart it from the beginning.
 /// - While loading it shows the poster with a spinner, at the same size as the
 ///   video, so nothing jumps. If loading fails it shows a message and Retry.
+/// - The fullscreen button hands the video to the browser's own fullscreen
+///   player (see [enterVideoFullscreen]).
 class GalleryVideo extends StatefulWidget {
   final String asset;
   final String? posterAsset;
   final int? posterCacheWidth;
   final bool isActive;
+
+  /// False (phone videos): fill the phone-shaped frame, cropping a few pixels.
+  /// True (wide web videos): keep the video's own shape and show all of it,
+  /// since filling a tall phone-browser frame would cut off most of it.
+  final bool fitToVideo;
   const GalleryVideo({
     super.key,
     required this.asset,
     required this.isActive,
     this.posterAsset,
     this.posterCacheWidth,
+    this.fitToVideo = false,
   });
 
   @override
@@ -683,81 +693,82 @@ class _GalleryVideoState extends State<GalleryVideo>
       cacheWidth: widget.posterCacheWidth,
     );
 
+    // In fitToVideo mode the poster keeps its own shape (it is a frame of the
+    // video, so the same shape) and the overlays sit on top of it. Otherwise
+    // everything fills the phone frame.
+    Widget overPoster(List<Widget> overlays) => Stack(
+      fit: widget.fitToVideo ? StackFit.loose : StackFit.expand,
+      children: [
+        poster,
+        for (final overlay in overlays) Positioned.fill(child: overlay),
+      ],
+    );
+
     if (_failed) {
-      return Stack(
-        fit: StackFit.expand,
-        children: [
-          poster,
-          const ColoredBox(color: AppColors.mediaOverlay),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.videocam_off,
-                  color: AppColors.white,
-                  size: 28,
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  "Video couldn't load",
-                  textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: AppColors.white),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                TextButton(
-                  onPressed: _retry,
-                  style: TextButton.styleFrom(foregroundColor: AppColors.amber),
-                  child: const Text('Retry'),
-                ),
-              ],
-            ),
+      return overPoster([
+        const ColoredBox(color: AppColors.mediaOverlay),
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.videocam_off, color: AppColors.white, size: 28),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                "Video couldn't load",
+                textAlign: TextAlign.center,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.white),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              TextButton(
+                onPressed: _retry,
+                style: TextButton.styleFrom(foregroundColor: AppColors.amber),
+                child: const Text('Retry'),
+              ),
+            ],
           ),
-        ],
-      );
+        ),
+      ]);
     }
 
     final controller = _controller;
     if (controller == null || !controller.value.isInitialized) {
-      return Stack(
-        fit: StackFit.expand,
-        children: [
-          poster,
-          if (controller == null)
-            // Not started yet (page not shown): a play badge, like the
-            // thumbnail.
-            const Center(child: _PlayBadge(size: 56))
-          else
-            Center(
-              child: Container(
-                width: 56,
-                height: 56,
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  color: AppColors.darkPill,
-                  shape: BoxShape.circle,
-                ),
-                child: const CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  color: AppColors.white,
-                ),
+      return overPoster([
+        if (controller == null)
+          // Not started yet (page not shown): a play badge, like the
+          // thumbnail.
+          const Center(child: _PlayBadge(size: 56))
+        else
+          Center(
+            child: Container(
+              width: 56,
+              height: 56,
+              padding: const EdgeInsets.all(16),
+              decoration: const BoxDecoration(
+                color: AppColors.darkPill,
+                shape: BoxShape.circle,
+              ),
+              child: const CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: AppColors.white,
               ),
             ),
-        ],
-      );
+          ),
+      ]);
     }
 
     final videoSize = controller.value.size;
 
-    return Stack(
+    final player = Stack(
       fit: StackFit.expand,
       children: [
-        // Fill the phone frame; the video and the screenshots are almost the
-        // same shape, so this crops at most a few pixels.
+        // Phone videos fill the phone frame; the video and the screenshots
+        // are almost the same shape, so this crops at most a few pixels.
+        // Wide videos are already sized to their own shape (see below), so
+        // `contain` shows all of them.
         FittedBox(
-          fit: BoxFit.cover,
+          fit: widget.fitToVideo ? BoxFit.contain : BoxFit.cover,
           clipBehavior: Clip.hardEdge,
           child: SizedBox(
             width: videoSize.width,
@@ -797,6 +808,7 @@ class _GalleryVideoState extends State<GalleryVideo>
                         controller: controller,
                         isPlaying: value.isPlaying,
                         onTogglePlay: _togglePlay,
+                        onFullscreen: () => enterVideoFullscreen(widget.asset),
                       ),
                     ),
                   ],
@@ -807,19 +819,29 @@ class _GalleryVideoState extends State<GalleryVideo>
         ),
       ],
     );
+
+    if (!widget.fitToVideo) return player;
+    // The video's own shape, as large as the frame allows. The controls sit
+    // on the video itself, not at the bottom of the empty frame.
+    return AspectRatio(
+      aspectRatio: controller.value.aspectRatio,
+      child: player,
+    );
   }
 }
 
-/// Bar along the bottom of the video: a pause / play button and a seek bar
-/// on a soft dark fade so they read over any frame.
+/// Bar along the bottom of the video: a pause / play button, a seek bar and
+/// a fullscreen button, on a soft dark fade so they read over any frame.
 class _VideoControls extends StatelessWidget {
   final VideoPlayerController controller;
   final bool isPlaying;
   final VoidCallback onTogglePlay;
+  final VoidCallback onFullscreen;
   const _VideoControls({
     required this.controller,
     required this.isPlaying,
     required this.onTogglePlay,
+    required this.onFullscreen,
   });
 
   @override
@@ -833,7 +855,7 @@ class _VideoControls extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 16, 12, 4),
+        padding: const EdgeInsets.fromLTRB(4, 16, 4, 4),
         child: Row(
           children: [
             IconButton(
@@ -857,6 +879,13 @@ class _VideoControls extends StatelessWidget {
                   backgroundColor: AppColors.white.withValues(alpha: 0.2),
                 ),
               ),
+            ),
+            IconButton(
+              tooltip: 'Fullscreen',
+              onPressed: onFullscreen,
+              iconSize: 22,
+              color: AppColors.white,
+              icon: const Icon(Icons.fullscreen_rounded),
             ),
           ],
         ),
