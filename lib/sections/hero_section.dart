@@ -183,15 +183,19 @@ class HeroSection extends StatelessWidget {
             children: [
               Align(
                 alignment: AlignmentGeometry.center,
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(34),
-                    boxShadow: AppShadows.phone,
-                  ),
-                  child: SvgPicture.asset(
-                    width: 230,
-                    height: 460,
-                    'assets/images/phone.svg',
+                // Own layer, so the big blurred shadow isn't redrawn with
+                // the rest of the hero.
+                child: RepaintBoundary(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(34),
+                      boxShadow: AppShadows.phone,
+                    ),
+                    child: SvgPicture.asset(
+                      width: 230,
+                      height: 460,
+                      'assets/images/phone.svg',
+                    ),
                   ),
                 ),
               ),
