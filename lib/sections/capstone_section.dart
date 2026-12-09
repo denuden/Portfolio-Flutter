@@ -132,21 +132,26 @@ class _CapstoneSectionState extends State<CapstoneSection> {
 
                 child: Stack(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadiusGeometry.circular(10),
-                      child: Image.asset(
-                        _capstoneImages.first,
-                        fit: BoxFit.cover,
-                        alignment: Alignment.topCenter,
-                        errorBuilder: (context, error, stackTrace) =>
-                            const Center(
-                              child: Icon(
-                                Icons.image_not_supported,
-                                color: AppColors.slate,
-                                size: 20,
-                              ),
+                    // The Container above already clips to the rounded
+                    // corners, so no second ClipRRect here.
+                    Image.asset(
+                      _capstoneImages.first,
+                      // Decode near display size (frame is up to ~770px wide),
+                      // not the full ~1860px PNG.
+                      cacheWidth: (800 * MediaQuery.devicePixelRatioOf(context))
+                          .round(),
+                      // Fill the frame; cacheWidth alone would size it to the decode.
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const Center(
+                            child: Icon(
+                              Icons.image_not_supported,
+                              color: AppColors.slate,
+                              size: 20,
                             ),
-                      ),
+                          ),
                     ),
                   ],
                 ),

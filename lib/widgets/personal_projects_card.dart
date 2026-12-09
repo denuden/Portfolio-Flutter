@@ -97,6 +97,16 @@ class _PersonalProjectsCardState extends State<PersonalProjectsCard> {
                                   children: [
                                     Image.asset(
                                       asset,
+                                      // Decode at the 140px thumbnail size,
+                                      // not the full ~1020px screenshot.
+                                      cacheWidth:
+                                          (140 *
+                                                  MediaQuery.devicePixelRatioOf(
+                                                    context,
+                                                  ))
+                                              .round(),
+                                      // Fill the 140px tile; cacheWidth alone would size it to the decode.
+                                      width: double.infinity,
                                       fit: BoxFit.cover,
                                       alignment: Alignment.topCenter,
                                       errorBuilder:

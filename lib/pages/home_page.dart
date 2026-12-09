@@ -63,6 +63,29 @@ class _HomePageState extends State<HomePage> {
 
   void _scrollToContact() => _scrollTo(_footerKey);
 
+  /// Key on the page's Column, so section tops can be measured inside it.
+  final GlobalKey _contentKey = GlobalKey();
+
+  /// Top of each section measured from the top of the page content. Measured
+  /// once and reused, so a scroll frame only compares numbers. Measured again
+  /// when the page height or window size changes (resize, "Show more work").
+  List<double>? _sectionTops;
+  double? _measuredMaxExtent;
+  double? _measuredViewport;
+
+  List<double>? _measureSectionTops() {
+    final content =
+        _contentKey.currentContext?.findRenderObject() as RenderBox?;
+    if (content == null || !content.attached) return null;
+    final tops = <double>[];
+    for (final key in _sectionKeys) {
+      final box = key.currentContext?.findRenderObject() as RenderBox?;
+      if (box == null || !box.attached) return null;
+      tops.add(box.localToGlobal(Offset.zero, ancestor: content).dy);
+    }
+    return tops;
+  }
+
   /// Scroll spy: highlights the nav link of the section being read. That is
   /// the last section whose top has passed a line 30% down the viewport,
   /// or the last link once the page is scrolled to the bottom (the Skills
@@ -75,17 +98,18 @@ class _HomePageState extends State<HomePage> {
     if (position.pixels >= position.maxScrollExtent - 2) {
       active = _sectionKeys.length - 1;
     } else {
-      final viewport = context.findRenderObject() as RenderBox?;
-      if (viewport == null) return;
-      // Measured from the top of the page, so the app bar height is included.
-      final line =
-          viewport.localToGlobal(Offset.zero).dy +
-          _navBarHeight +
-          position.viewportDimension * 0.3;
-      for (final (index, key) in _sectionKeys.indexed) {
-        final box = key.currentContext?.findRenderObject() as RenderBox?;
-        if (box == null || !box.attached) continue;
-        if (box.localToGlobal(Offset.zero).dy <= line) active = index;
+      if (_sectionTops == null ||
+          _measuredMaxExtent != position.maxScrollExtent ||
+          _measuredViewport != position.viewportDimension) {
+        _sectionTops = _measureSectionTops();
+        _measuredMaxExtent = position.maxScrollExtent;
+        _measuredViewport = position.viewportDimension;
+      }
+      final tops = _sectionTops;
+      if (tops == null) return;
+      final line = position.pixels + position.viewportDimension * 0.3;
+      for (final (index, top) in tops.indexed) {
+        if (top <= line) active = index;
       }
     }
 
@@ -141,39 +165,42 @@ class _HomePageState extends State<HomePage> {
         child: SingleChildScrollView(
           controller: _scrollController,
           child: Column(
+            key: _contentKey,
             children: [
               //* Hero Section
-              ContentWrap(
-                key: _sectionKeys[0],
-                child: Padding(
-                  padding: const EdgeInsets.only(
-                    top: AppLayout.heroPaddingTop,
-                    bottom: AppLayout.heroPaddingBottom,
-                  ),
-                  child: HeroSection(
-                    onViewWork: () => _onSelectLink(1),
-                    onGetInTouch: _scrollToContact,
+              RepaintBoundary(
+                child: ContentWrap(
+                  key: _sectionKeys[0],
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      top: AppLayout.heroPaddingTop,
+                      bottom: AppLayout.heroPaddingBottom,
+                    ),
+                    child: HeroSection(
+                      onViewWork: () => _onSelectLink(1),
+                      onGetInTouch: _scrollToContact,
+                    ),
                   ),
                 ),
               ),
 
               //* Work Section
-              WorkSection(key: _sectionKeys[1]),
+              RepaintBoundary(child: WorkSection(key: _sectionKeys[1])),
 
               //* Personal Projects Section
-              PersonalSection(key: _sectionKeys[2]),
+              RepaintBoundary(child: PersonalSection(key: _sectionKeys[2])),
 
               //*Capstone Project Setion
-              CapstoneSection(key: _sectionKeys[3]),
+              RepaintBoundary(child: CapstoneSection(key: _sectionKeys[3])),
 
               //* Web site Freelance
-              WebSection(key: _sectionKeys[4]),
+              RepaintBoundary(child: WebSection(key: _sectionKeys[4])),
 
               //* Skills Section
-              SkillsSection(key: _sectionKeys[5]),
+              RepaintBoundary(child: SkillsSection(key: _sectionKeys[5])),
 
               //* Footer Section
-              FooterSection(key: _footerKey),
+              RepaintBoundary(child: FooterSection(key: _footerKey)),
             ],
           ),
         ),
