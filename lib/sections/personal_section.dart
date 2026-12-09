@@ -7,7 +7,11 @@ import 'package:portfolio/widgets/personal_projects_card.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PersonalSection extends StatelessWidget {
-  const PersonalSection({super.key});
+  /// Put on the first in-use project's card, so "See the rebuild" in the
+  /// Capstone section can scroll to it. A GlobalKey can only be used once.
+  final GlobalKey rebuildKey;
+
+  const PersonalSection({super.key, required this.rebuildKey});
 
   @override
   Widget build(BuildContext context) {
@@ -148,16 +152,20 @@ class PersonalSection extends StatelessWidget {
   Widget _projectCards(BuildContext context) {
     final isMobile = AppLayout.isMobile(context);
 
+    final rebuildIndex = personalProjects.indexWhere((p) => p.isInUse);
     final cards = [
-      for (final project in personalProjects)
+      for (final (index, project) in personalProjects.indexed)
         PersonalProjectsCard(
+          key: index == rebuildIndex ? rebuildKey : null,
           title: project.title,
+
           // The card preview only shows pictures; videos play in the gallery.
           numberOfMoreImages:
               project.images.where((asset) => !isVideoAsset(asset)).length - 3,
           numberOfMoreVideos: project.images.where(isVideoAsset).length,
           description: project.summary,
           skills: project.cardSkills,
+          isInUse: project.isInUse,
           imageAssets: project.images
               .where((asset) => !isVideoAsset(asset))
               .take(3)
@@ -171,6 +179,7 @@ class PersonalSection extends StatelessWidget {
             codeUrl: project.codeUrl,
             creditLabel: project.creditLabel,
             creditUrl: project.creditUrl,
+            isWebAsset: project.isWebAsset,
           ),
           onClickViewCode: () => launchUrl(Uri.parse(project.codeUrl)),
         ),

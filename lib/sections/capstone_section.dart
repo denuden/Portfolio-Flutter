@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:portfolio/theme/theme.dart';
 import 'package:portfolio/widgets/content_wrap.dart';
@@ -24,7 +25,9 @@ final _screenshotCount = _capstoneImages
 final _videoCount = _capstoneImages.where(isVideoAsset).length;
 
 class CapstoneSection extends StatefulWidget {
-  const CapstoneSection({super.key});
+  /// Scrolls the page up to the rebuilt app's card in Personal Projects.
+  final VoidCallback onSeeRebuild;
+  const CapstoneSection({super.key, required this.onSeeRebuild});
 
   @override
   State<CapstoneSection> createState() => _CapstoneSectionState();
@@ -85,7 +88,11 @@ class _CapstoneSectionState extends State<CapstoneSection> {
             Container(
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+
                 gradient: AppGradients.mediaPlaceholder,
+              ),
+              foregroundDecoration: BoxDecoration(
                 border: Border.all(width: 1, color: AppColors.border),
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -340,6 +347,55 @@ class _CapstoneSectionState extends State<CapstoneSection> {
           Divider(color: AppColors.border, height: 1, thickness: 1),
 
           const SizedBox(height: 1),
+
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+            decoration: BoxDecoration(
+              color: AppColors.inUseRebuildColor,
+              borderRadius: BorderRadius.circular(AppRadius.banner),
+            ),
+            // Text above the button: side by side, the button squeezed the
+            // sentence to ~130px on phones and in the narrow desktop column.
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'I later rebuilt it in Flutter as an offline Windows app for more accessibility for users.',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: AppColors.ink),
+                ),
+                TextButton.icon(
+                  onPressed: widget.onSeeRebuild,
+                  iconAlignment: IconAlignment.end,
+                  icon: const Icon(Icons.arrow_upward, size: 16),
+                  label: const Text('See the rebuild'),
+                  style:
+                      TextButton.styleFrom(
+                        // 48px tall tap target; the theme shrinks buttons to 0.
+                        minimumSize: const Size(48, 48),
+                      ).copyWith(
+                        textStyle: WidgetStateProperty.resolveWith((states) {
+                          final base = GoogleFonts.inter(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          );
+                          return states.contains(WidgetState.hovered) ||
+                                  states.contains(WidgetState.focused)
+                              ? base.copyWith(
+                                  decoration: TextDecoration.underline,
+                                )
+                              : base;
+                        }),
+                      ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 1),
+
           TextButton(
             onPressed: () {
               showGallery();
