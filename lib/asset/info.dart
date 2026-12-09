@@ -9,6 +9,43 @@ const videoPosters = {
 
 const personalProjects = [
   (
+    title: "Scheducator",
+    summary:
+        "The class schedule designer that New Cabalan National High School uses to plan its timetables. It began as my 2023 capstone in Angular. I rebuilt it in Flutter as an offline Windows app with no server needed, and its data moves to a new PC with one backup file.",
+    details:
+        "New Cabalan National High School uses Scheducator to build class schedules for [N sections] each school year and automatically detects conflicts between schedules. My 2023 capstone first proved the idea in Angular and Laravel, and was presented at IRCITE 2023. I later rebuilt it in Flutter as an offline Windows app. It needs no server or internet: everything is stored in a local SQLite database, schedules print as PDF, and a single backup file moves all the data to a new computer. ",
+    cardSkills: ['FLUTTER DESKTOP', 'OFFLINE · SQLITE', 'WINDOWS'],
+    gallerySkills: [
+      'FLUTTER DESKTOP',
+      'WINDOWS',
+      'OFFLINE · SQLITE',
+      'PDF EXPORT',
+      'BACKUP / RESTORE',
+    ],
+    images: [
+      'assets/personal/denuspend/home.png',
+      'assets/personal/denuspend/add-dashboard.png',
+      'assets/personal/denuspend/add-expense.png',
+      'assets/personal/denuspend/add-allowance.png',
+      'assets/personal/denuspend/wallet.png',
+      'assets/personal/denuspend/card-details.png',
+      'assets/personal/denuspend/card-recurring.png',
+      'assets/personal/denuspend/card-statement.png',
+      'assets/personal/denuspend/budget.png',
+      'assets/personal/denuspend/budget-insights.png',
+      'assets/personal/denuspend/budget-went-wrong.png',
+      // Video goes last so the gallery opens on a screenshot and the video
+      // only downloads when someone reaches it.
+      'assets/personal/denuspend/demo.mp4',
+    ],
+    codeUrl: 'https://github.com/denuden/DenuSpend',
+    creditLabel: null,
+    creditUrl: null,
+    isInUse: true,
+    isWebAsset: true,
+  ),
+
+  (
     title: "DenuSpend",
     summary:
         "Track income and expenses, set a budget, and see where your money goes with charts for the last 7, 15 or 30 days. Synced in real time with Firebase.",
@@ -35,6 +72,8 @@ const personalProjects = [
     codeUrl: 'https://github.com/denuden/DenuSpend',
     creditLabel: null,
     creditUrl: null,
+    isInUse: false,
+    isWebAsset: false,
   ),
 
   (
@@ -44,7 +83,13 @@ const personalProjects = [
     details:
         "An anime discovery app built in Flutter. Browse top anime, recommendations and popular voice actors, search and filter by genre, and open full details for any anime, character or person. Sign in with email and save favorites that sync in real time with Firestore. Built with Cubit (Bloc) for state management, Dio for networking and Firebase Auth.",
     cardSkills: ['BLOC', 'DIO', 'FIRESTORE'],
-    gallerySkills: ['FLUTTER', 'BLOC / CUBIT', 'DIO', 'FIREBASE AUTH', 'FIRESTORE'],
+    gallerySkills: [
+      'FLUTTER',
+      'BLOC / CUBIT',
+      'DIO',
+      'FIREBASE AUTH',
+      'FIRESTORE',
+    ],
     images: [
       'assets/personal/denuanime/home-people-carousel.png',
       'assets/personal/denuanime/home-recommendations.png',
@@ -62,6 +107,8 @@ const personalProjects = [
     codeUrl: 'https://github.com/denuden/DenuAnime-Flutter',
     creditLabel: 'Data from Tenrai API',
     creditUrl: 'https://api.tenrai.org/documentation',
+    isInUse: false,
+    isWebAsset: false,
   ),
 ];
 
