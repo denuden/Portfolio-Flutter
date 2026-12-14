@@ -24,7 +24,7 @@ class _AiWorkflowSectionState extends State<AiWorkflowSection> {
       context,
       title: 'SPEC-FIRST + FLOWBOARD',
       description:
-          "The Flowboard of the change that added this section to the portfolio, from plan to checks.",
+          "The Flowboard of the change that added this section to the portfolio, from plan to PR.",
       skills: aiWorkflowSkills,
       imageAssets: aiWorkflowImages,
       isWebAsset: true,

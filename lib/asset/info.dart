@@ -347,6 +347,7 @@ const aiWorkflowImages = [
   'assets/personal/ai-workflow/03-diff.webp',
   'assets/personal/ai-workflow/04-result.webp',
   'assets/personal/ai-workflow/05-checks.webp',
+  'assets/personal/ai-workflow/06-pr.webp',
 ];
 
 const workHighlightItems = [
