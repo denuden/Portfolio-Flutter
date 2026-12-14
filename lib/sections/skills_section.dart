@@ -153,7 +153,10 @@ class SkillsSection extends StatelessWidget {
                   (name: 'Multi-agent code review', isNormal: true),
                   (name: 'Custom Claude Skills', isNormal: true),
                   (name: 'CLAUDE.md project guides', isNormal: true),
-                  (name: 'Reviewing AI-generated code', isNormal: true),
+                  (
+                    name: 'Reviewing and verifying AI-written code',
+                    isNormal: true,
+                  ),
                 ])
                   SkillChip(skill: skill.name, isNormal: skill.isNormal),
               ],
