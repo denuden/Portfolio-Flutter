@@ -42,16 +42,7 @@ class _CapstoneSectionState extends State<CapstoneSection> {
       title: 'SCHEDUCATOR',
       description:
           "My capstone project: a web-based schedule designer built for New Cabalan National High School, presented as research at IRCITE 2023, the International Research Conference on Information Technology Education.",
-      skills: [
-        'WEB APP',
-        'ANGULAR',
-        'IONIC',
-        'LARAVEL API',
-        'MYSQL',
-        'TAILWIND',
-        'CAPSTONE RESEARCH',
-        'IRCITE 2023',
-      ],
+      skills: ['PWA', 'ANGULAR', 'IONIC', 'LARAVEL API', 'MYSQL', 'TAILWIND'],
       imageAssets: _capstoneImages,
       isWebAsset: true,
     );
@@ -250,14 +241,12 @@ class _CapstoneSectionState extends State<CapstoneSection> {
             runSpacing: 6,
             children: [
               for (final skill in [
-                'WEB APP',
+                'PWA',
                 'ANGULAR',
                 'IONIC',
                 'LARAVEL API',
                 'MYSQL',
                 'TAILWIND',
-                'CAPSTONE RESEARCH',
-                'IRCITE 2023',
               ])
                 WorkPill(title: skill),
             ],
@@ -310,7 +299,7 @@ class _CapstoneSectionState extends State<CapstoneSection> {
               ),
               Flexible(
                 child: Text(
-                  'Student Programmer of the Year 2023',
+                  'BSIT Student Programmer of the Year 2023',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontSize: 13.4,
                     color: AppColors.ink,
@@ -361,7 +350,7 @@ class _CapstoneSectionState extends State<CapstoneSection> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'I later rebuilt it in Flutter as an offline Windows app for more accessibility for users.',
+                  'I later rebuilt it in Flutter as an offline Windows app, so the school can run it with no server, no hosting cost and no internet.',
                   style: Theme.of(
                     context,
                   ).textTheme.bodySmall?.copyWith(color: AppColors.ink),

@@ -79,7 +79,7 @@ class HeroSection extends StatelessWidget {
         ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 460),
           child: Text(
-            '3 years shipping production Android apps in Kotlin, XML and Jetpack Compose — offline-first onboarding, POS receipt printing and ML Kit scanning for large-scale health and financial assistance apps. Off the clock, I build in Compose and Flutter.',
+            '3+ years shipping production Android apps in Kotlin, XML and Jetpack Compose — offline-first onboarding, POS receipt printing and ML Kit scanning for large-scale health and financial assistance apps. Off the clock, I build in Compose and Flutter.',
             style: Theme.of(context).textTheme.bodyLarge,
           ),
         ),

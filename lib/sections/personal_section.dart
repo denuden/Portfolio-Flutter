@@ -35,7 +35,7 @@ class PersonalSection extends StatelessWidget {
             const SizedBox(height: 10),
 
             Text(
-              "Built on my own time",
+              "Built, and rebuilt, on my own time",
               style: Theme.of(context).textTheme.headlineMedium,
             ),
 
@@ -44,7 +44,7 @@ class PersonalSection extends StatelessWidget {
             ConstrainedBox(
               constraints: BoxConstraints(maxWidth: 600),
               child: Text(
-                'Public and open source. Where I try the patterns I want to bring to work, in Compose and in Flutter, and since 2026, where I practice my spec-first AI workflow.',
+                "Each one started as my own design and code, the oldest back in 2023. Since November 2026 I've revisited them with a spec-first Claude Code workflow: one got new features, one was rebuilt from scratch, and the rest got reviewed and polished, with every change checked by me before it's merged. The code is public to read, except Scheducator, which stays private because it's built for one school.",
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),

@@ -6,6 +6,7 @@ import 'package:portfolio/widgets/ai_text_block.dart';
 import 'package:portfolio/widgets/content_wrap.dart';
 import 'package:portfolio/widgets/work_card.dart';
 import 'package:portfolio/widgets/work_list.dart';
+import 'package:portfolio/widgets/work_stat_card.dart';
 import 'package:portfolio/widgets/work_pill.dart';
 
 class WorkSection extends StatefulWidget {
@@ -130,8 +131,11 @@ class _WorkSectionState extends State<WorkSection> {
             //* WORK AI
             const SizedBox(height: 26),
             _workAI(context),
-            //* WORK LIST
+            //* WORK STATS (releases, team)
             const SizedBox(height: 26),
+            _workStats(context),
+            //* WORK LIST
+            const SizedBox(height: 22),
             _workList(context),
           ],
         ),
@@ -156,6 +160,34 @@ class _WorkSectionState extends State<WorkSection> {
 
     if (isMobile) {
       return Column(spacing: 22, children: cards);
+    }
+
+    return IntrinsicHeight(
+      child: Row(
+        spacing: 22,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [for (final card in cards) Expanded(child: card)],
+      ),
+    );
+  }
+
+  Widget _workStats(BuildContext context) {
+    final cards = [
+      for (final item in workStats)
+        WorkStatCard(
+          label: item.label,
+          stat: item.stat,
+          description: item.description,
+          skills: item.skills,
+        ),
+    ];
+
+    if (AppLayout.isMobile(context)) {
+      return Column(
+        spacing: 16,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: cards,
+      );
     }
 
     return IntrinsicHeight(
@@ -254,7 +286,7 @@ class _WorkSectionState extends State<WorkSection> {
                 children: [
                   //? Text Header
                   Text(
-                    'How I work with AI · since 2026'.toUpperCase(),
+                    'How I work with AI · since September 2026'.toUpperCase(),
                     style: AppText.sectionEyebrow.copyWith(
                       color: AppColors.amber,
                     ),
@@ -275,7 +307,7 @@ class _WorkSectionState extends State<WorkSection> {
                   ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: 640),
                     child: Text(
-                      'In 2026 our team added a spec-first Claude Code workflow to how we build. Agents do more of the typing, people make the decisions, and every step has a check before the next one starts.',
+                      'In September 2026 our team added a spec-first Claude Code workflow to how we build. Agents do more of the typing, people make the decisions, and every step has a check before the next one starts.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         height: 1.6,
                         color: AppColors.aiTextSoft,
@@ -432,7 +464,7 @@ class _WorkSectionState extends State<WorkSection> {
                         children: [
                           for (final chip in [
                             'CLAUDE CODE',
-                            'COWORK',
+                            'CLAUDE COWORK',
                             'CUSTOM SKILLS',
                             'CLAUDE.MD',
                             'SPEC-FIRST',
