@@ -34,6 +34,7 @@ class _HomePageState extends State<HomePage> {
     (_) => GlobalKey(),
   );
   final GlobalKey _footerKey = GlobalKey();
+  final GlobalKey _rebuildKey = GlobalKey();
 
   /// True while a nav click is animating the page, so the scroll listener
   /// doesn't flick the highlight through every section on the way.
@@ -49,6 +50,16 @@ class _HomePageState extends State<HomePage> {
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeInOutCubic,
     );
+  }
+
+  Future<void> _scrollToRebuild() async {
+    setState(() => _selectedLinkIndex = 2); // Projects
+    _isScrollingToLink = true;
+    try {
+      await _scrollTo(_rebuildKey);
+    } finally {
+      _isScrollingToLink = false;
+    }
   }
 
   Future<void> _onSelectLink(int index) async {
@@ -188,10 +199,20 @@ class _HomePageState extends State<HomePage> {
               RepaintBoundary(child: WorkSection(key: _sectionKeys[1])),
 
               //* Personal Projects Section
-              RepaintBoundary(child: PersonalSection(key: _sectionKeys[2])),
+              RepaintBoundary(
+                child: PersonalSection(
+                  key: _sectionKeys[2],
+                  rebuildKey: _rebuildKey,
+                ),
+              ),
 
               //*Capstone Project Setion
-              RepaintBoundary(child: CapstoneSection(key: _sectionKeys[3])),
+              RepaintBoundary(
+                child: CapstoneSection(
+                  key: _sectionKeys[3],
+                  onSeeRebuild: _scrollToRebuild,
+                ),
+              ),
 
               //* Web site Freelance
               RepaintBoundary(child: WebSection(key: _sectionKeys[4])),

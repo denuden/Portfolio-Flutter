@@ -66,6 +66,12 @@ class AppColors {
   static const aiChipBorder = Color(0x2EFFFFFF); // white at 18%
   static const aiGlow = Color(0x47F2A93B); // amber at 28%
   static const aiGlowEnd = Color(0x00F2A93B); // amber at 0%
+
+  // "In use" accent: chip, card border. Dark enough for white 11px text.
+  static const inUseColor = Color(0xFF0F7D2E); // white text 5.3:1
+  static const inUseRebuildColor = Color(
+    0xFFD1F5E4,
+  ); // light tint of inUseColor
 }
 
 /// ===============================
