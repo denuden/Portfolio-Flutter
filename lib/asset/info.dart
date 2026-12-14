@@ -29,6 +29,7 @@ const personalProjects = [
     images: [
       // Board first: the card preview shows the first 3, so lead with the
       // main feature and its clash check.
+      'assets/personal/scheducator/01-login.webp',
       'assets/personal/scheducator/06-schedule-board.webp',
       'assets/personal/scheducator/05-schedule-board-conflict.webp',
       'assets/personal/scheducator/04-overview-week-table.webp',
@@ -44,7 +45,6 @@ const personalProjects = [
       'assets/personal/scheducator/12-faq.webp',
       'assets/personal/scheducator/13-settings.webp',
       'assets/personal/scheducator/16-profile.webp',
-      'assets/personal/scheducator/01-login.webp',
     ],
     // The repo is private, so there is no Code button.
     codeUrl: null,
@@ -59,7 +59,7 @@ const personalProjects = [
     summary:
         "Track income and expenses, set a budget, and see where your money goes with charts for the last 7, 15 or 30 days. Synced in real time with Firebase.",
     details:
-        "A spending tracker in Jetpack Compose that helps stop impulse buying. Log income and expenses, review recent transactions and monthly spending, set a budget, and check budget insights with charts for this month or the last 7, 15 or 30 days. Sign in with email (with verification) or Google, and your data syncs in real time with Firestore. Built on my own Compose boilerplate: MVVM, Hilt, WorkManager and Paging.",
+        "A spending tracker in Jetpack Compose that helps stop impulse buying. Log income and expenses, review recent transactions and monthly spending, set a budget, and check budget insights with charts for this month or the last 7, 15 or 30 days. Sign in with email (with verification) or Google, and your data syncs in real time with Firestore. Built on my own Compose boilerplate: MVVM, Hilt and Paging.",
     cardSkills: ['COMPOSE', 'HILT', 'FIRESTORE'],
     gallerySkills: ['KOTLIN', 'COMPOSE', 'HILT', 'FIREBASE AUTH', 'FIRESTORE'],
     images: [
