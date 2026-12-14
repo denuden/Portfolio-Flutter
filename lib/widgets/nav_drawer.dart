@@ -17,6 +17,8 @@ class NavDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
+      // Screen readers name the drawer's route with this.
+      semanticLabel: 'Navigation menu',
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),

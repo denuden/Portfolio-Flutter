@@ -267,6 +267,88 @@ const aiSteps = [
   ),
 ];
 
+/// My own Claude Code plugin (AI Workflow section). Not the team's flow in
+/// `aiSteps`: keep the two apart.
+const aiWorkflowEyebrow = 'MY CLAUDE CODE PLUGIN · DECEMBER 2026';
+const aiWorkflowTitle = 'My AI Workflow: Spec-first + Flowboard';
+const aiWorkflowIntro =
+    "I pictured how I wanted to build with AI: I make every decision, Claude does the typing, and nothing moves on until I say so. In December 2026 I built that idea with Claude Code into my own plugin, and every AI-coded task of mine now runs through it, from a one-line fix to a full rebuild.";
+
+const aiWorkflowParts = [
+  (
+    title: 'spec-first skill',
+    text:
+        "Writes numbered requirements before any code, waits for my answers, then writes tests first and the code after.",
+  ),
+  (
+    title: 'Flowboard',
+    text:
+        "A local page for each task: the plan and questions, boxes for what runs, every file change as it's written, then the result, checks, PR and CI.",
+  ),
+  (
+    title: 'Reviewer agents',
+    text:
+        "Code and UI reviewers for Flutter and Compose that only read code: logic against the spec, and layouts on every screen size.",
+  ),
+  (
+    title: 'Tester agents',
+    text:
+        "Drive the real app on an emulator, a simulator or in Chrome, and run only when I ask.",
+  ),
+];
+
+const aiWorkflowSteps = [
+  (
+    number: "01",
+    title: "Plan",
+    text:
+        "Claude writes the spec and asks its questions on the Flowboard. Nothing is coded until I answer.",
+  ),
+  (
+    number: "02",
+    title: "Code",
+    text:
+        "Tests first, then the code. Every changed file shows up on the board as it's written.",
+  ),
+  (
+    number: "03",
+    title: "Result",
+    text:
+        "What changed and what proves each requirement. I can still change what runs next.",
+  ),
+  (
+    number: "04",
+    title: "Checks",
+    text:
+        "Only the reviewers, content check and testers I ticked run. If they find issues, it stops for me.",
+  ),
+  (
+    number: "05",
+    title: "PR & CI",
+    text:
+        "A signed commit and pull request, with CI watched on GitHub. I do the merging.",
+  ),
+];
+
+const aiWorkflowSkills = [
+  'CLAUDE CODE PLUGIN',
+  'CUSTOM SKILLS',
+  'SUBAGENTS',
+  'HOOKS',
+  'PYTHON',
+  'SPEC-FIRST',
+];
+
+/// Screenshots of the Flowboard from the change that added this section,
+/// in checkpoint order. The first is the section's preview.
+const aiWorkflowImages = [
+  'assets/personal/ai-workflow/01-plan.webp',
+  'assets/personal/ai-workflow/02-progress.webp',
+  'assets/personal/ai-workflow/03-diff.webp',
+  'assets/personal/ai-workflow/04-result.webp',
+  'assets/personal/ai-workflow/05-checks.webp',
+];
+
 const workHighlightItems = [
   (
     title: "Pharmacy point-of-sale app",

@@ -84,7 +84,7 @@ class AppLayout {
       MediaQuery.sizeOf(context).width < mobileBreakpoint;
 
   /// The nav bar needs more room than the page layout: below this width the
-  /// six links no longer fit, so it switches to the hamburger + drawer.
+  /// seven links no longer fit, so it switches to the hamburger + drawer.
   static bool isCompactNav(BuildContext context) =>
       MediaQuery.sizeOf(context).width < navBreakpoint;
 

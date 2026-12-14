@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/sections/ai_workflow_section.dart';
 import 'package:portfolio/sections/capstone_section.dart';
 import 'package:portfolio/sections/footer_section.dart';
 import 'package:portfolio/sections/hero_section.dart';
@@ -27,7 +28,8 @@ class _HomePageState extends State<HomePage> {
   int _selectedLinkIndex = 0;
 
   // One GlobalKey per nav link, in the same order as `linkList`
-  // (About, Work, Projects, Notable, Web, Skills). Like an HTML `id`:
+  // (About, Work, Projects, Notable, AI Workflow, Web, Skills). Like an
+  // HTML `id`:
   // putting the key on a section lets us find it later to scroll to it.
   final List<GlobalKey> _sectionKeys = List.generate(
     linkList.length,
@@ -203,6 +205,7 @@ class _HomePageState extends State<HomePage> {
                 child: PersonalSection(
                   key: _sectionKeys[2],
                   rebuildKey: _rebuildKey,
+                  onSeeAiWorkflow: () => _onSelectLink(4),
                 ),
               ),
 
@@ -214,11 +217,14 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
 
+              //* My AI Workflow (spec-first + Flowboard)
+              RepaintBoundary(child: AiWorkflowSection(key: _sectionKeys[4])),
+
               //* Web site Freelance
-              RepaintBoundary(child: WebSection(key: _sectionKeys[4])),
+              RepaintBoundary(child: WebSection(key: _sectionKeys[5])),
 
               //* Skills Section
-              RepaintBoundary(child: SkillsSection(key: _sectionKeys[5])),
+              RepaintBoundary(child: SkillsSection(key: _sectionKeys[6])),
 
               //* Footer Section
               RepaintBoundary(child: FooterSection(key: _footerKey)),

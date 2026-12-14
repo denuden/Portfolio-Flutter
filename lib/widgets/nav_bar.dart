@@ -3,7 +3,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/theme/theme.dart';
 import 'package:portfolio/widgets/content_wrap.dart';
 
-const linkList = ['About', 'Work', 'Projects', 'Notable', 'Web', 'Skills'];
+const linkList = [
+  'About',
+  'Work',
+  'Projects',
+  'Notable',
+  'AI Workflow',
+  'Web',
+  'Skills',
+];
 
 class NavBar extends StatelessWidget {
   final int selectedLinkIndex;
@@ -49,50 +57,53 @@ class NavBar extends StatelessWidget {
   }
 
   Widget _profile(bool isMobile, void Function() onPressMenu) {
-    return Flexible(
-      child: Row(
-        children: [
-          if (isMobile)
-            Padding(
-              padding: const EdgeInsets.only(right: 8.0),
-              child: IconButton(
-                onPressed: () {
-                  onPressMenu();
-                },
-                icon: Icon(Icons.menu),
-              ),
+    // Desktop: the profile takes only its own width so the links get the rest
+    // of the row. As a Flexible it got half the free space, and with 7 links
+    // Skills was cut off under Contact.
+    final name = Text(
+      'Von Denuelle',
+      style: AppText.logo.copyWith(fontSize: isMobile ? 14 : 17),
+    );
+    final row = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (isMobile)
+          Padding(
+            padding: const EdgeInsets.only(right: 8.0),
+            child: IconButton(
+              onPressed: () {
+                onPressMenu();
+              },
+              icon: Icon(Icons.menu),
             ),
+          ),
 
-          Container(
-            decoration: BoxDecoration(
-              gradient: AppGradients.brand,
-              borderRadius: BorderRadius.circular(AppRadius.logo),
-            ),
-            child: SizedBox(
-              height: 30,
-              width: 30,
-              child: Center(
-                child: Text(
-                  "VD",
-                  style: GoogleFonts.spaceGrotesk(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.white,
-                  ),
+        Container(
+          decoration: BoxDecoration(
+            gradient: AppGradients.brand,
+            borderRadius: BorderRadius.circular(AppRadius.logo),
+          ),
+          child: SizedBox(
+            height: 30,
+            width: 30,
+            child: Center(
+              child: Text(
+                "VD",
+                style: GoogleFonts.spaceGrotesk(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.white,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 10),
-          Flexible(
-            child: Text(
-              'Von Denuelle',
-              style: AppText.logo.copyWith(fontSize: isMobile ? 14 : 17),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(width: 10),
+        // Flexible only on mobile, where the row has bounded width to shrink in.
+        isMobile ? Flexible(child: name) : name,
+      ],
     );
+    return isMobile ? Flexible(child: row) : row;
   }
 
   Widget _links(BuildContext context) {
