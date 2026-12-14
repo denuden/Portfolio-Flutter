@@ -432,7 +432,7 @@ class _WorkSectionState extends State<WorkSection> {
                         children: [
                           for (final chip in [
                             'CLAUDE CODE',
-                            'COWORK',
+                            'CLAUDE COWORK',
                             'CUSTOM SKILLS',
                             'CLAUDE.MD',
                             'SPEC-FIRST',

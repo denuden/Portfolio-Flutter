@@ -13,14 +13,18 @@ const personalProjects = [
     summary:
         "The class schedule designer that New Cabalan National High School uses to plan its timetables. It began as my 2023 capstone in Angular. I rebuilt it in Flutter as an offline Windows app with no server needed, and its data moves to a new PC with one backup file.",
     details:
-        "New Cabalan National High School uses Scheducator to build class schedules for dynamic number of sections each school year and automatically detects conflicts between schedules. My 2023 capstone first proved the idea in Angular and Laravel, and was presented at IRCITE 2023. I later rebuilt it in Flutter as an offline Windows app. It needs no server or internet: everything is stored in a local SQLite database, schedules print as PDF, and a single backup file moves all the data to a new computer. ",
-    cardSkills: ['FLUTTER DESKTOP', 'OFFLINE · SQLITE', 'WINDOWS'],
+        "A class-scheduling app for the junior high of New Cabalan National High School (Grades 7–10), with as many sections per grade as the school needs. Admins build each section's week by drag and drop, and the app never lets a teacher be booked in two overlapping classes, across every section and grade. It began as my 2023 capstone, an Ionic and Angular app with a Laravel and MySQL backend, presented at IRCITE 2023. In December 2026 I rebuilt it as an offline Windows app in Flutter with Claude Code, using my spec-first flow: requirements I approved, tests before code, and my own code and UI review agents checking every change before I merged it. Data stays in a local SQLite database, schedules export to PDF and Excel, teachers can be imported from an Excel template, one file moves everything to a new PC, and GitHub Actions tests and builds the installer.",
+    cardSkills: ['FLUTTER', 'CUBIT (BLOC)', 'OFFLINE · SQLITE', 'PDF & EXCEL'],
     gallerySkills: [
-      'FLUTTER DESKTOP',
-      'WINDOWS',
+      'FLUTTER',
+      'CUBIT (BLOC)',
       'OFFLINE · SQLITE',
-      'PDF EXPORT',
+      'DRAG AND DROP',
+      'PDF & EXCEL EXPORT',
+      'EXCEL IMPORT',
       'BACKUP / RESTORE',
+      'GITHUB ACTIONS CI',
+      'SPEC-FIRST · CLAUDE CODE',
     ],
     images: [
       // Board first: the card preview shows the first 3, so lead with the
@@ -51,7 +55,7 @@ const personalProjects = [
   ),
 
   (
-    title: "DenuSpend",
+    title: "DenuSpend (Compose)",
     summary:
         "Track income and expenses, set a budget, and see where your money goes with charts for the last 7, 15 or 30 days. Synced in real time with Firebase.",
     details:
@@ -87,10 +91,10 @@ const personalProjects = [
         "Browse top anime and voice actors, search and filter by genre, and save favorites that sync in real time with Firebase.",
     details:
         "An anime discovery app built in Flutter. Browse top anime, recommendations and popular voice actors, search and filter by genre, and open full details for any anime, character or person. Sign in with email and save favorites that sync in real time with Firestore. Built with Cubit (Bloc) for state management, Dio for networking and Firebase Auth.",
-    cardSkills: ['BLOC', 'DIO', 'FIRESTORE'],
+    cardSkills: ['CUBIT (BLOC)', 'DIO', 'FIRESTORE'],
     gallerySkills: [
       'FLUTTER',
-      'BLOC / CUBIT',
+      'CUBIT (BLOC)',
       'DIO',
       'FIREBASE AUTH',
       'FIRESTORE',
@@ -217,17 +221,17 @@ const workItems = [
     skills: ['API INTEGRATION'],
   ),
   (
-    title: "Release owner for 7 apps",
+    title: "Releases for 30 apps",
     role: "",
     description:
-        "Built, signed and published 30 releases to the Sunmi App Store, each with release notes for QA and the business.",
+        "Built, signed and shipped 250+ APK releases since 2023, including 60+ published to the Sunmi App Store across 13 apps, each with release notes for QA and the business.",
     skills: ['SUNMI APP STORE'],
   ),
   (
     title: "Helping the team",
     role: "",
     description:
-        "Onboarded 2 interns, wrote team guides for POS printing and kiosk scanners, added shared helpers to our boilerplate, and rebuilt our mockup app in Compose and Flutter for R&D.",
+        "Trained and onboarded 4 interns, wrote team guides for POS printing and kiosk scanners, added shared helpers to our boilerplate, and rebuilt our mockup app in Compose and Flutter for R&D.",
     skills: ['DOCS', 'MENTORING'],
   ),
 ];
@@ -268,11 +272,12 @@ const workHighlightItems = [
     tech: [
       'LEAD',
       'HEALTHCARE',
+      'NATIVE ANDROID',
+      'KOTLIN',
+      'XML',
       'SUNMI POS',
       'THERMAL RECEIPT PRINTING',
       'QR SCANNER',
-      'NATIVE ANDROID',
-      'KOTLIN',
     ],
     bullets: [
       "Built it from an empty project as the lead",
@@ -288,7 +293,15 @@ const workHighlightItems = [
     status: "NDA · LIVE",
     description:
         "Field officers register people for an assistance program and verify their identity, even in areas with no signal. Records sync once they're back online.",
-    tech: ['LEAD', 'OFFLINE-FIRST', 'ML KIT', 'NATIVE ANDROID', 'KOTLIN'],
+    tech: [
+      'LEAD',
+      'IDENTITY VERIFICATION',
+      'NATIVE ANDROID',
+      'KOTLIN',
+      'XML',
+      'OFFLINE-FIRST',
+      'ML KIT',
+    ],
     bullets: [
       "ID capture, face detection, and document and QR scanning with ML Kit",
       "E-signature as another source of verification",
@@ -302,7 +315,14 @@ const workHighlightItems = [
     status: "NDA · LIVE",
     description:
         "Farmers map their land, track each crop season, and book services like hauling, land preparation and drone spraying from their phone. They can also sell their harvest, pre-order supplies and pay through an in-app wallet.",
-    tech: ['BOOKING', 'GOOGLE MAPS', 'AGRICULTURE', 'NATIVE ANDROID', 'KOTLIN'],
+    tech: [
+      'AGRICULTURE',
+      'NATIVE ANDROID',
+      'KOTLIN',
+      'XML',
+      'BOOKING',
+      'GOOGLE MAPS',
+    ],
     bullets: [
       "Main builder of service booking: step-by-step booking, tracking, cancellation, ratings and problem reports",
       "Built crop season tracking, with photos for each growth phase through to harvest",

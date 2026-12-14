@@ -66,12 +66,15 @@ class SkillsSection extends StatelessWidget {
                 for (final skill in [
                   (name: 'Flutter', isNormal: false),
                   (name: 'Dart', isNormal: false),
-                  (name: 'Cubit / Bloc', isNormal: true),
+                  (name: 'Flutter Desktop (Windows)', isNormal: true),
+                  (name: 'Cubit (Bloc)', isNormal: true),
                   (name: 'Feature-first layered architecture', isNormal: true),
                   (name: 'Repository Pattern', isNormal: true),
                   (name: 'WebView', isNormal: true),
                   (name: 'Native Splash', isNormal: true),
                   (name: 'Skeleton Loading', isNormal: true),
+                  (name: 'SQLite', isNormal: true),
+                  (name: 'PDF & Excel export', isNormal: true),
                 ])
                   SkillChip(skill: skill.name, isNormal: skill.isNormal),
               ],
@@ -173,6 +176,7 @@ class SkillsSection extends StatelessWidget {
                 for (final skill in [
                   (name: 'Git', isNormal: true),
                   (name: 'GitHub', isNormal: true),
+                  (name: 'GitHub Actions (CI)', isNormal: true),
                   (name: 'Bitbucket', isNormal: true),
                   (name: 'Jira Board', isNormal: true),
                   (name: 'Confluence', isNormal: true),
