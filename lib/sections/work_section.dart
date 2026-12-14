@@ -254,7 +254,7 @@ class _WorkSectionState extends State<WorkSection> {
                 children: [
                   //? Text Header
                   Text(
-                    'How I work with AI · since 2026'.toUpperCase(),
+                    'How I work with AI · since September 2026'.toUpperCase(),
                     style: AppText.sectionEyebrow.copyWith(
                       color: AppColors.amber,
                     ),
@@ -275,7 +275,7 @@ class _WorkSectionState extends State<WorkSection> {
                   ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: 640),
                     child: Text(
-                      'In 2026 our team added a spec-first Claude Code workflow to how we build. Agents do more of the typing, people make the decisions, and every step has a check before the next one starts.',
+                      'In September 2026 our team added a spec-first Claude Code workflow to how we build. Agents do more of the typing, people make the decisions, and every step has a check before the next one starts.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         height: 1.6,
                         color: AppColors.aiTextSoft,

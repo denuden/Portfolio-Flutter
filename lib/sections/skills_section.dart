@@ -135,7 +135,7 @@ class SkillsSection extends StatelessWidget {
 
             //* =======================
             Text(
-              'AI-ASSISTED DEVELOPMENT · SINCE 2026',
+              'AI-ASSISTED DEVELOPMENT · SINCE SEPTEMBER 2026',
               style: AppText.skillLabel.copyWith(
                 fontSize: 11.5,
                 color: AppColors.slate,

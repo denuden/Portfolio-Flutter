@@ -2,9 +2,10 @@
 
 - **Repos are view-only, not open source**: DenuSpend and DenuAnime use an "all rights reserved, public to view" license. Scheducator's rebuild repo is **private** (made for one school), so no Code button. (2026-12-14)
 - **Scheducator is in use** at New Cabalan National High School: keep "IN ACTIVE USE". It covers Grades 7–10 with no limit on sections. (2026-12-14)
-- **Spec-first Claude Code work (personal) started November 2026** (DenuSpend `docs/spec` from 2026-11-19). The Scheducator port itself was December 2026. The work team's Claude Code use is "since 2026". (2026-12-14)
+- **Spec-first Claude Code work (personal) started November 2026** (DenuSpend `docs/spec` from 2026-11-19). The Scheducator port itself was December 2026. The work team's Claude Code use started **September 2026** (Skills and work AI headers say so). (2026-12-14)
 - **Bloc means Cubit**: always "Cubit (Bloc)". (2026-12-14)
 - **Work highlights are all XML** (native Android, Kotlin). (2026-12-14)
 - **Facts confirmed by the user**: cum laude; BSIT Student Programmer of the Year 2023; 3+ years (3.5 at Dec 2026); trained and onboarded 4 interns. (2026-12-14)
-- **Release numbers** come from the user's release log (Oct 2023 to Dec 2026, a minimum): 257 APK releases for 30 apps, 61 confirmed Sunmi uploads for 13 apps. Shown as 250+ / 60+ / 13. Never copy client or app names from that log. (2026-12-14)
+- **Release numbers** come from the user's release log (Oct 2023 to Dec 2026, a minimum): 257 APK releases for 30 apps, 75 confirmed or likely Sunmi uploads for 13 apps, plus about 30 more DSWD Super App uploads the log missed (it is at version 32 in Sunmi). Shown as 250+ / 100+ / 13. Never copy client or app names from that log. (2026-12-14)
 - **Chips**: technical in every project section. Work highlights go role → field → tech. Keep "Jira Board" as is. (2026-12-14)
+- **Personal Projects intro** is option B (owned design and code, oldest from 2023, revisited since November 2026). (2026-12-14)

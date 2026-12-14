@@ -224,7 +224,7 @@ const workItems = [
     title: "Releases for 30 apps",
     role: "",
     description:
-        "Built, signed and shipped 250+ APK releases since 2023, including 60+ published to the Sunmi App Store across 13 apps, each with release notes for QA and the business.",
+        "Built, signed and shipped 250+ APK releases since 2023, including 100+ published to the Sunmi App Store across 13 apps, each with release notes for QA and the business.",
     skills: ['SUNMI APP STORE'],
   ),
   (
