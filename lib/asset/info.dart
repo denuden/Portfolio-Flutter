@@ -59,7 +59,7 @@ const personalProjects = [
     summary:
         "Track income and expenses, set a budget, and see where your money goes with charts for the last 7, 15 or 30 days. Synced in real time with Firebase.",
     details:
-        "A spending tracker in Jetpack Compose that helps stop impulse buying. Log income and expenses, review recent transactions and monthly spending, set a budget, and check budget insights with charts for this month or the last 7, 15 or 30 days. Sign in with email (with verification) or Google, and your data syncs in real time with Firestore. Built on my own Compose boilerplate: MVVM, Hilt and Paging.",
+        "A spending tracker in Jetpack Compose that helps stop impulse buying. Log income and expenses, review recent transactions and monthly spending, set a budget, and check budget insights with charts for this month or the last 7, 15 or 30 days. Sign in with email (with verification) or Google, and your data syncs in real time with Firestore. Built on my own Compose boilerplate: MVVM, Hilt and page-by-page loading from Firestore.",
     cardSkills: ['COMPOSE', 'HILT', 'FIRESTORE'],
     gallerySkills: ['KOTLIN', 'COMPOSE', 'HILT', 'FIREBASE AUTH', 'FIRESTORE'],
     images: [
