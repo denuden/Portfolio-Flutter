@@ -9,3 +9,5 @@
 - **Release numbers** come from the user's release log (Oct 2023 to Dec 2026, a minimum): 257 APK releases for 30 apps, 75 confirmed or likely Sunmi uploads for 13 apps, plus about 30 more DSWD Super App uploads the log missed (it is at version 32 in Sunmi). Shown as 250+ / 100+ / 13. Never copy client or app names from that log. (2026-12-14)
 - **Chips**: technical in every project section. Work highlights go role → field → tech. Keep "Jira Board" as is. (2026-12-14)
 - **Personal Projects intro** is option B (owned design and code, oldest from 2023, revisited since November 2026). (2026-12-14)
+- **"Releases" vs "versions"**: the log counts one release per app + version + environment (DEV/STG/PROD), so 257 releases are 215 distinct app versions. Sunmi: 68 distinct versions in the log, about 98 with the ~30 Super App uploads it missed. Say "releases" for 250+; "versions" would be 200+ and about 100. (2026-12-14)
+- **Releases and Team are stat cards** above the work list (`workStats`), not rows in it. (2026-12-14)

@@ -220,16 +220,20 @@ const workItems = [
         "Apps for field inspectors. I led the API integration on the first, then led a second inspection app built from the same base.",
     skills: ['API INTEGRATION'],
   ),
+];
+
+/// Contributions that aren't apps, shown as cards above the work list.
+const workStats = [
   (
-    title: "Releases for 30 apps",
-    role: "",
+    label: "Releases",
+    stat: "250+ releases · 30 apps",
     description:
-        "Built, signed and shipped 250+ APK releases since 2023, including 100+ published to the Sunmi App Store across 13 apps, each with release notes for QA and the business.",
+        "Built, signed and shipped since 2023, 100+ of them to the Sunmi App Store, each with release notes for QA and the business.",
     skills: ['SUNMI APP STORE'],
   ),
   (
-    title: "Helping the team",
-    role: "",
+    label: "Team",
+    stat: "4 interns trained",
     description:
         "Trained and onboarded 4 interns, wrote team guides for POS printing and kiosk scanners, added shared helpers to our boilerplate, and rebuilt our mockup app in Compose and Flutter for R&D.",
     skills: ['DOCS', 'MENTORING'],

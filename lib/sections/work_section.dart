@@ -6,6 +6,7 @@ import 'package:portfolio/widgets/ai_text_block.dart';
 import 'package:portfolio/widgets/content_wrap.dart';
 import 'package:portfolio/widgets/work_card.dart';
 import 'package:portfolio/widgets/work_list.dart';
+import 'package:portfolio/widgets/work_stat_card.dart';
 import 'package:portfolio/widgets/work_pill.dart';
 
 class WorkSection extends StatefulWidget {
@@ -130,8 +131,11 @@ class _WorkSectionState extends State<WorkSection> {
             //* WORK AI
             const SizedBox(height: 26),
             _workAI(context),
-            //* WORK LIST
+            //* WORK STATS (releases, team)
             const SizedBox(height: 26),
+            _workStats(context),
+            //* WORK LIST
+            const SizedBox(height: 22),
             _workList(context),
           ],
         ),
@@ -156,6 +160,34 @@ class _WorkSectionState extends State<WorkSection> {
 
     if (isMobile) {
       return Column(spacing: 22, children: cards);
+    }
+
+    return IntrinsicHeight(
+      child: Row(
+        spacing: 22,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [for (final card in cards) Expanded(child: card)],
+      ),
+    );
+  }
+
+  Widget _workStats(BuildContext context) {
+    final cards = [
+      for (final item in workStats)
+        WorkStatCard(
+          label: item.label,
+          stat: item.stat,
+          description: item.description,
+          skills: item.skills,
+        ),
+    ];
+
+    if (AppLayout.isMobile(context)) {
+      return Column(
+        spacing: 16,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: cards,
+      );
     }
 
     return IntrinsicHeight(
