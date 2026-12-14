@@ -117,6 +117,12 @@ flutter:
     - assets/personal/scheducator/13-settings.webp
     - assets/personal/scheducator/16-profile.webp
     - assets/personal/scheducator/01-login.webp
+    - assets/personal/ai-workflow/01-plan.webp
+    - assets/personal/ai-workflow/02-progress.webp
+    - assets/personal/ai-workflow/03-diff.webp
+    - assets/personal/ai-workflow/04-result.webp
+    - assets/personal/ai-workflow/05-checks.webp
+    - assets/personal/ai-workflow/06-pr.webp
     - assets/capstone/scheducator/schedule-builder.png
     - assets/capstone/scheducator/overview.png
     - assets/capstone/scheducator/subjects.png

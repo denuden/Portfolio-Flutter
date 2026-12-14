@@ -11,3 +11,6 @@
 - **Personal Projects intro** is option B (owned design and code, oldest from 2023, revisited since November 2026). (2026-12-14)
 - **"Releases" vs "versions"**: the log counts one release per app + version + environment (DEV/STG/PROD), so 257 releases are 215 distinct app versions. Sunmi: 68 distinct versions in the log, about 98 with the ~30 Super App uploads it missed. Say "releases" for 250+; "versions" would be 200+ and about 100. (2026-12-14)
 - **Releases and Team are stat cards** above the work list (`workStats`), not rows in it. (2026-12-14)
+- **My Claude Code plugin is December 2026** (repo `claude-personal`, first commit 2026-12-09, Flowboard 2026-12-14) and **private**: the AI Workflow eyebrow says "MY CLAUDE CODE PLUGIN · DECEMBER 2026", no Code button. The spec-first way of working is still "since November 2026". The user designed the workflow and built it with Claude Code; every AI-coded task of theirs goes through it. (2026-12-14)
+- **AI Workflow wording settled**: heading "FROM PLAN TO PR · NOTHING MOVES ON WITHOUT ME"; the reviewer line stays "Code and UI reviewers for Flutter and Compose…" (user's pick); `03-diff.webp` stays (harmless wiring from the private repo, user's pick). (2026-12-14)
+- **No GitHub Actions here on purpose**: Vercel builds and deploys when a PR is merged. (2026-12-14)

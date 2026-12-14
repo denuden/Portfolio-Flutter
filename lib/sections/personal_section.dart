@@ -11,7 +11,14 @@ class PersonalSection extends StatelessWidget {
   /// Capstone section can scroll to it. A GlobalKey can only be used once.
   final GlobalKey rebuildKey;
 
-  const PersonalSection({super.key, required this.rebuildKey});
+  /// Scrolls the page down to the AI Workflow section (intro pointer).
+  final VoidCallback onSeeAiWorkflow;
+
+  const PersonalSection({
+    super.key,
+    required this.rebuildKey,
+    required this.onSeeAiWorkflow,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +53,19 @@ class PersonalSection extends StatelessWidget {
               child: Text(
                 "Each one started as my own design and code, the oldest back in 2023. Since November 2026 I've revisited them with a spec-first Claude Code workflow: one got new features, one was rebuilt from scratch, and the rest got reviewed and polished, with every change checked by me before it's merged. The code is public to read, except Scheducator, which stays private because it's built for one school.",
                 style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ),
+            TextButton.icon(
+              onPressed: onSeeAiWorkflow,
+              iconAlignment: IconAlignment.end,
+              icon: const Icon(Icons.arrow_downward, size: 16),
+              label: const Text('How that workflow runs'),
+              style: TextButton.styleFrom(
+                // 48px tall tap target; the theme shrinks buttons to 0.
+                minimumSize: const Size(48, 48),
+                textStyle: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
             ),
 
