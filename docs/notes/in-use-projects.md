@@ -6,3 +6,5 @@
 - **No in-use project = the button does nothing** (`_scrollTo` returns when the key has no context). Keep the Capstone callout only while a project has `isInUse`.
 - **The theme shrinks `TextButton`s to zero padding/size**; the "See the rebuild" button sets `minimumSize: 48x48` itself for a usable tap target.
 - **Scheducator is not public**: no download button or Releases link on its card.
+- **No code link either**: its repo is private, so `codeUrl: null`. A null `codeUrl` hides the card's "Code" button (`onClickViewCode` is nullable) and the gallery's.
+- **Its screenshots are WebP, 1600px wide** (`assets/personal/scheducator/*.webp`, about 1 MB for all 16). Desktop captures straight from a Retina Mac are 2940px and about 10 MB, and the gallery loads every thumbnail at once, so shrink new ones the same way (`cwebp -q 82 -resize 1600 0`). The first 3 in `images` are the card preview, so the schedule board and its clash check lead.

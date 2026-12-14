@@ -101,6 +101,22 @@ flutter:
     - assets/personal/denuanime/person-details.png
     - assets/personal/denuanime/landing.png
     - assets/personal/denuanime/login.png
+    - assets/personal/scheducator/06-schedule-board.webp
+    - assets/personal/scheducator/05-schedule-board-conflict.webp
+    - assets/personal/scheducator/04-overview-week-table.webp
+    - assets/personal/scheducator/03-overview.webp
+    - assets/personal/scheducator/14-teacher-dashboard.webp
+    - assets/personal/scheducator/15-my-schedule.webp
+    - assets/personal/scheducator/07-subjects.webp
+    - assets/personal/scheducator/08-curriculum.webp
+    - assets/personal/scheducator/09-registration.webp
+    - assets/personal/scheducator/10-manage-users.webp
+    - assets/personal/scheducator/11-backups.webp
+    - assets/personal/scheducator/02-logs.webp
+    - assets/personal/scheducator/12-faq.webp
+    - assets/personal/scheducator/13-settings.webp
+    - assets/personal/scheducator/16-profile.webp
+    - assets/personal/scheducator/01-login.webp
     - assets/capstone/scheducator/schedule-builder.png
     - assets/capstone/scheducator/overview.png
     - assets/capstone/scheducator/subjects.png

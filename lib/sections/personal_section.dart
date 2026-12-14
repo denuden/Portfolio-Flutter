@@ -181,7 +181,10 @@ class PersonalSection extends StatelessWidget {
             creditUrl: project.creditUrl,
             isWebAsset: project.isWebAsset,
           ),
-          onClickViewCode: () => launchUrl(Uri.parse(project.codeUrl)),
+          onClickViewCode: switch (project.codeUrl) {
+            final url? => () => launchUrl(Uri.parse(url)),
+            null => null,
+          },
         ),
     ];
 

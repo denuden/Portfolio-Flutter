@@ -9,11 +9,11 @@ const videoPosters = {
 
 const personalProjects = [
   (
-    title: "Scheducator",
+    title: "Scheducator (Flutter Desktop)",
     summary:
         "The class schedule designer that New Cabalan National High School uses to plan its timetables. It began as my 2023 capstone in Angular. I rebuilt it in Flutter as an offline Windows app with no server needed, and its data moves to a new PC with one backup file.",
     details:
-        "New Cabalan National High School uses Scheducator to build class schedules for [N sections] each school year and automatically detects conflicts between schedules. My 2023 capstone first proved the idea in Angular and Laravel, and was presented at IRCITE 2023. I later rebuilt it in Flutter as an offline Windows app. It needs no server or internet: everything is stored in a local SQLite database, schedules print as PDF, and a single backup file moves all the data to a new computer. ",
+        "New Cabalan National High School uses Scheducator to build class schedules for dynamic number of sections each school year and automatically detects conflicts between schedules. My 2023 capstone first proved the idea in Angular and Laravel, and was presented at IRCITE 2023. I later rebuilt it in Flutter as an offline Windows app. It needs no server or internet: everything is stored in a local SQLite database, schedules print as PDF, and a single backup file moves all the data to a new computer. ",
     cardSkills: ['FLUTTER DESKTOP', 'OFFLINE · SQLITE', 'WINDOWS'],
     gallerySkills: [
       'FLUTTER DESKTOP',
@@ -23,22 +23,27 @@ const personalProjects = [
       'BACKUP / RESTORE',
     ],
     images: [
-      'assets/personal/denuspend/home.png',
-      'assets/personal/denuspend/add-dashboard.png',
-      'assets/personal/denuspend/add-expense.png',
-      'assets/personal/denuspend/add-allowance.png',
-      'assets/personal/denuspend/wallet.png',
-      'assets/personal/denuspend/card-details.png',
-      'assets/personal/denuspend/card-recurring.png',
-      'assets/personal/denuspend/card-statement.png',
-      'assets/personal/denuspend/budget.png',
-      'assets/personal/denuspend/budget-insights.png',
-      'assets/personal/denuspend/budget-went-wrong.png',
-      // Video goes last so the gallery opens on a screenshot and the video
-      // only downloads when someone reaches it.
-      'assets/personal/denuspend/demo.mp4',
+      // Board first: the card preview shows the first 3, so lead with the
+      // main feature and its clash check.
+      'assets/personal/scheducator/06-schedule-board.webp',
+      'assets/personal/scheducator/05-schedule-board-conflict.webp',
+      'assets/personal/scheducator/04-overview-week-table.webp',
+      'assets/personal/scheducator/03-overview.webp',
+      'assets/personal/scheducator/14-teacher-dashboard.webp',
+      'assets/personal/scheducator/15-my-schedule.webp',
+      'assets/personal/scheducator/07-subjects.webp',
+      'assets/personal/scheducator/08-curriculum.webp',
+      'assets/personal/scheducator/09-registration.webp',
+      'assets/personal/scheducator/10-manage-users.webp',
+      'assets/personal/scheducator/11-backups.webp',
+      'assets/personal/scheducator/02-logs.webp',
+      'assets/personal/scheducator/12-faq.webp',
+      'assets/personal/scheducator/13-settings.webp',
+      'assets/personal/scheducator/16-profile.webp',
+      'assets/personal/scheducator/01-login.webp',
     ],
-    codeUrl: 'https://github.com/denuden/DenuSpend',
+    // The repo is private, so there is no Code button.
+    codeUrl: null,
     creditLabel: null,
     creditUrl: null,
     isInUse: true,

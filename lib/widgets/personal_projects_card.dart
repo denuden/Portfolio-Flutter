@@ -14,7 +14,9 @@ class PersonalProjectsCard extends StatefulWidget {
   final String description;
   final bool isInUse;
   final void Function() onClickViewGallery;
-  final void Function() onClickViewCode;
+
+  /// Null hides the Code button, for projects whose code is not public.
+  final void Function()? onClickViewCode;
   const PersonalProjectsCard({
     super.key,
     required this.imageAssets,
@@ -25,7 +27,7 @@ class PersonalProjectsCard extends StatefulWidget {
     required this.description,
     required this.isInUse,
     required this.onClickViewGallery,
-    required this.onClickViewCode,
+    this.onClickViewCode,
   });
 
   @override
@@ -268,34 +270,33 @@ class _PersonalProjectsCardState extends State<PersonalProjectsCard> {
                       },
                       child: Text('View gallery'),
                     ),
-                    TextButton(
-                      style:
-                          TextButton.styleFrom(
-                            foregroundColor: AppColors.teal,
-                            overlayColor: Colors.transparent,
-                            padding: EdgeInsets.zero,
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          ).copyWith(
-                            textStyle: WidgetStateProperty.resolveWith((
-                              states,
-                            ) {
-                              final base = GoogleFonts.inter(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                              );
-                              return states.contains(WidgetState.hovered)
-                                  ? base.copyWith(
-                                      decoration: TextDecoration.underline,
-                                    )
-                                  : base;
-                            }),
-                          ),
-                      onPressed: () {
-                        widget.onClickViewCode();
-                      },
-                      child: Text('Code'),
-                    ),
+                    if (widget.onClickViewCode case final onClickViewCode?)
+                      TextButton(
+                        style:
+                            TextButton.styleFrom(
+                              foregroundColor: AppColors.teal,
+                              overlayColor: Colors.transparent,
+                              padding: EdgeInsets.zero,
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ).copyWith(
+                              textStyle: WidgetStateProperty.resolveWith((
+                                states,
+                              ) {
+                                final base = GoogleFonts.inter(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                );
+                                return states.contains(WidgetState.hovered)
+                                    ? base.copyWith(
+                                        decoration: TextDecoration.underline,
+                                      )
+                                    : base;
+                              }),
+                            ),
+                        onPressed: onClickViewCode,
+                        child: Text('Code'),
+                      ),
                   ],
                 ),
               ],
