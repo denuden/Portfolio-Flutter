@@ -1,7 +1,7 @@
 /// Still image shown for a gallery video: as its thumbnail, and in the player
 /// while the video loads. Key is the video asset path.
 const videoPosters = {
-  'assets/personal/denuspend/demo.mp4': 'assets/personal/denuspend/home.png',
+  'assets/personal/denuspend/demo.mp4': 'assets/personal/denuspend/budget.png',
   // First frame of the video itself, so the thumbnail matches what plays.
   'assets/capstone/scheducator/demo.mp4':
       'assets/capstone/scheducator/demo-poster.png',
@@ -29,7 +29,6 @@ const personalProjects = [
     images: [
       // Board first: the card preview shows the first 3, so lead with the
       // main feature and its clash check.
-      'assets/personal/scheducator/01-login.webp',
       'assets/personal/scheducator/06-schedule-board.webp',
       'assets/personal/scheducator/05-schedule-board-conflict.webp',
       'assets/personal/scheducator/04-overview-week-table.webp',
@@ -45,6 +44,7 @@ const personalProjects = [
       'assets/personal/scheducator/12-faq.webp',
       'assets/personal/scheducator/13-settings.webp',
       'assets/personal/scheducator/16-profile.webp',
+      'assets/personal/scheducator/01-login.webp',
     ],
     // The repo is private, so there is no Code button.
     codeUrl: null,
@@ -57,21 +57,30 @@ const personalProjects = [
   (
     title: "DenuSpend (Compose)",
     summary:
-        "Track income and expenses, set a budget, and see where your money goes with charts for the last 7, 15 or 30 days. Synced in real time with Firebase.",
+        "Give yourself a daily allowance, log what you spend, and see where your money really goes across cash, bank, e-wallets and credit cards. Works offline and syncs with Firebase.",
     details:
-        "A spending tracker in Jetpack Compose that helps stop impulse buying. Log income and expenses, review recent transactions and monthly spending, set a budget, and check budget insights with charts for this month or the last 7, 15 or 30 days. Sign in with email (with verification) or Google, and your data syncs in real time with Firestore. Built on my own Compose boilerplate: MVVM, Hilt and page-by-page loading from Firestore.",
+        "A spending tracker in Jetpack Compose that helps stop impulse buying. Set a daily allowance per category, log what you spend, and see what's left for the day. Wallets track cash, bank, e-wallets and credit cards, with transfers between them, card statements that follow your statement day, and subscriptions and installments that post themselves. Budget shows where the money went and where you overspent, for this month, the last 6 months or any dates you pick. Sign in with email (with verification) or Google. Saves work offline and sync with Firestore, and you can delete your account and its data in the app. Built on my own Compose boilerplate: MVVM, Hilt and page-by-page loading from Firestore.",
     cardSkills: ['COMPOSE', 'HILT', 'FIRESTORE'],
-    gallerySkills: ['KOTLIN', 'COMPOSE', 'HILT', 'FIREBASE AUTH', 'FIRESTORE'],
+    gallerySkills: [
+      'KOTLIN',
+      'COMPOSE',
+      'HILT',
+      'FIREBASE AUTH',
+      'FIRESTORE',
+      'OFFLINE',
+      'GITHUB ACTIONS CI',
+      'SPEC-FIRST · CLAUDE CODE',
+    ],
     images: [
-      'assets/personal/denuspend/home.png',
+      'assets/personal/denuspend/budget.png',
       'assets/personal/denuspend/add-dashboard.png',
       'assets/personal/denuspend/add-expense.png',
+      'assets/personal/denuspend/home.png',
       'assets/personal/denuspend/add-allowance.png',
       'assets/personal/denuspend/wallet.png',
       'assets/personal/denuspend/card-details.png',
       'assets/personal/denuspend/card-recurring.png',
       'assets/personal/denuspend/card-statement.png',
-      'assets/personal/denuspend/budget.png',
       'assets/personal/denuspend/budget-insights.png',
       'assets/personal/denuspend/budget-went-wrong.png',
       // Video goes last so the gallery opens on a screenshot and the video
@@ -88,9 +97,9 @@ const personalProjects = [
   (
     title: "DenuAnime (Flutter)",
     summary:
-        "Browse top anime and voice actors, search and filter by genre, and save favorites that sync in real time with Firebase.",
+        "Browse top anime and voice actors, search and filter by genre, save favorites, and pick up from your recently viewed anime. Synced in real time with Firebase.",
     details:
-        "An anime discovery app built in Flutter. Browse top anime, recommendations and popular voice actors, search and filter by genre, and open full details for any anime, character or person. Sign in with email and save favorites that sync in real time with Firestore. Built with Cubit (Bloc) for state management, Dio for networking and Firebase Auth.",
+        "An anime discovery app built in Flutter. Browse top anime, recommendations and popular voice actors, search and filter by genre, and open full details for any anime, character or person. Sign in with email or Google to save favorites and keep Recents, a history of the anime you open, both synced in real time with Firestore. A Profile page lets you change your name, photo, email or password, or delete your account and its data. Built with Cubit (Bloc) for state management, Dio for networking and Firebase Auth.",
     cardSkills: ['CUBIT (BLOC)', 'DIO', 'FIRESTORE'],
     gallerySkills: [
       'FLUTTER',
@@ -98,6 +107,7 @@ const personalProjects = [
       'DIO',
       'FIREBASE AUTH',
       'FIRESTORE',
+      'SPEC-FIRST · CLAUDE CODE',
     ],
     images: [
       'assets/personal/denuanime/home-people-carousel.png',
@@ -295,6 +305,11 @@ const aiWorkflowParts = [
     text:
         "Drive the real app on an emulator, a simulator or in Chrome, and run only when I ask.",
   ),
+  (
+    title: 'Stack skills',
+    text:
+        "My own patterns for Compose, Flutter and Firebase, steps for release builds, and a content check that compares an app's text with its code.",
+  ),
 ];
 
 const aiWorkflowSteps = [
@@ -320,7 +335,7 @@ const aiWorkflowSteps = [
     number: "04",
     title: "Checks",
     text:
-        "Only the reviewers, content check and testers I ticked run. If they find issues, it stops for me.",
+        "Only the reviewers, content check and testers I ticked run. If they find issues, it stops and I pick Fix or Skip for each one.",
   ),
   (
     number: "05",

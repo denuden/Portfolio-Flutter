@@ -41,11 +41,26 @@ void main() {
       'Flowboard',
       'Reviewer agents',
       'Tester agents',
+      'Stack skills',
     ]);
     final reviewers = aiWorkflowParts[2].text;
     expect(reviewers, contains('only read'));
     final testers = aiWorkflowParts[3].text;
     expect(testers, contains('only when I ask'));
+  });
+
+  test('AIW-11 stack skills are listed and I pick what gets fixed', () {
+    expect(aiWorkflowParts.last.title, 'Stack skills');
+    for (final word in [
+      'Compose',
+      'Flutter',
+      'Firebase',
+      'release',
+      'content check',
+    ]) {
+      expect(aiWorkflowParts.last.text, contains(word), reason: word);
+    }
+    expect(aiWorkflowSteps[3].text, contains('Fix or Skip'));
   });
 
   test('AIW-3 checkpoints come in order, each one decided by me', () {

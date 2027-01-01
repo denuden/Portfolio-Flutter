@@ -87,6 +87,7 @@ class GalleryDialog extends StatefulWidget {
 
 class _GalleryDialogState extends State<GalleryDialog> {
   final PageController _pageController = PageController();
+  final ScrollController _detailsScrollController = ScrollController();
   int _currentPage = 0;
 
   int _selectedThumbnailIndex = 0;
@@ -112,6 +113,7 @@ class _GalleryDialogState extends State<GalleryDialog> {
   @override
   void dispose() {
     _pageController.dispose();
+    _detailsScrollController.dispose();
     super.dispose();
   }
 
@@ -164,6 +166,8 @@ class _GalleryDialogState extends State<GalleryDialog> {
                           ],
                         ),
                       ),
+                      // Outside the scroll view, so it never scrolls away.
+                      _closeButton(context),
                     ],
                   )
                 : Stack(
@@ -180,32 +184,53 @@ class _GalleryDialogState extends State<GalleryDialog> {
                           ),
                           //* ========================= RIGHT SIDE
                           Expanded(
-                            child: SingleChildScrollView(
-                              child: _details(
-                                context,
-                                isMobile,
-                                widget.isWebAsset,
-                                screenHeight,
+                            // Room for the close button, kept outside the
+                            // scroll view so text never slides under it.
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 56),
+                              // Always shown when the text overflows. The
+                              // automatic desktop scrollbar is turned off, or
+                              // there would be two.
+                              child: ScrollConfiguration(
+                                behavior: ScrollConfiguration.of(
+                                  context,
+                                ).copyWith(scrollbars: false),
+                                child: Scrollbar(
+                                  controller: _detailsScrollController,
+                                  thumbVisibility: true,
+                                  child: SingleChildScrollView(
+                                    controller: _detailsScrollController,
+                                    child: _details(
+                                      context,
+                                      isMobile,
+                                      widget.isWebAsset,
+                                      screenHeight,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
                         ],
                       ),
 
-                      if (!isMobile)
-                        Positioned(
-                          top: 4,
-                          right: 4,
-                          child: _OverlayIconButton(
-                            icon: Icons.close,
-                            tooltip: 'Close',
-                            onPressed: () => Navigator.of(context).pop(),
-                          ),
-                        ),
+                      _closeButton(context),
                     ],
                   ),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _closeButton(BuildContext context) {
+    return Positioned(
+      top: 4,
+      right: 4,
+      child: _OverlayIconButton(
+        icon: Icons.close,
+        tooltip: 'Close',
+        onPressed: () => Navigator.of(context).pop(),
       ),
     );
   }
@@ -334,16 +359,6 @@ class _GalleryDialogState extends State<GalleryDialog> {
           ),
         ),
 
-        if (isMobile || isWebAsset)
-          Positioned(
-            top: 4,
-            right: 4,
-            child: _OverlayIconButton(
-              icon: Icons.close,
-              tooltip: 'Close',
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-          ),
         Positioned(
           bottom: 8,
           left: 0,
@@ -380,7 +395,7 @@ class _GalleryDialogState extends State<GalleryDialog> {
     return Padding(
       padding: isMobile || isWebAsset
           ? EdgeInsetsGeometry.only(top: 22, left: 22, right: 22, bottom: 16)
-          : EdgeInsetsGeometry.only(top: 56, bottom: 20, right: 28, left: 28),
+          : EdgeInsetsGeometry.only(bottom: 20, right: 28, left: 28),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         mainAxisSize: MainAxisSize.max,
