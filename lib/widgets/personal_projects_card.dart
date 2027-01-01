@@ -186,29 +186,6 @@ class _PersonalProjectsCardState extends State<PersonalProjectsCard> {
                         ),
                       ),
                     ),
-
-                    //* In use chip
-                    if (widget.isInUse)
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 4,
-                          horizontal: 12,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.inUseColor,
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-
-                        child: Text(
-                          '· IN ACTIVE USE',
-                          maxLines: 1,
-                          style: AppText.chip.copyWith(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.white,
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               ),
@@ -222,6 +199,25 @@ class _PersonalProjectsCardState extends State<PersonalProjectsCard> {
               spacing: 10,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                //* In use chip
+                if (widget.isInUse)
+                  Container(
+                    padding: EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: AppColors.inUseColor,
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+
+                    child: Text(
+                      '· IN ACTIVE USE',
+                      maxLines: 1,
+                      style: AppText.chip.copyWith(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.white,
+                      ),
+                    ),
+                  ),
                 Text(
                   widget.title,
                   style: Theme.of(context).textTheme.titleMedium,

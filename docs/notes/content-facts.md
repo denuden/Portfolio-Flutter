@@ -14,3 +14,5 @@
 - **My Claude Code plugin is December 2026** (repo `claude-personal`, first commit 2026-12-09, Flowboard 2026-12-14) and **private**: the AI Workflow eyebrow says "MY CLAUDE CODE PLUGIN · DECEMBER 2026", no Code button. The spec-first way of working is still "since November 2026". The user designed the workflow and built it with Claude Code; every AI-coded task of theirs goes through it. (2026-12-14)
 - **AI Workflow wording settled**: heading "FROM PLAN TO PR · NOTHING MOVES ON WITHOUT ME"; the reviewer line stays "Code and UI reviewers for Flutter and Compose…" (user's pick); `03-diff.webp` stays (harmless wiring from the private repo, user's pick). (2026-12-14)
 - **No GitHub Actions here on purpose**: Vercel builds and deploys when a PR is merged. (2026-12-14)
+- **DenuAnime's later features were built with Claude Code** (Google sign-in, Recents, Profile), from December 2026; the first version was the user's own work from June 2026. So it gets the spec-first chip, and the intro says two projects got new features. (2027-01-01)
+- **Scheducator's gallery leads with the schedule board**, login last. (2027-01-01)

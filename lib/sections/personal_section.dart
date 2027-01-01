@@ -51,7 +51,7 @@ class PersonalSection extends StatelessWidget {
             ConstrainedBox(
               constraints: BoxConstraints(maxWidth: 600),
               child: Text(
-                "Each one started as my own design and code, the oldest back in 2023. Since November 2026 I've revisited them with a spec-first Claude Code workflow: one got new features, one was rebuilt from scratch, and the rest got reviewed and polished, with every change checked by me before it's merged. The code is public to read, except Scheducator, which stays private because it's built for one school.",
+                "Each one started as my own design and code, the oldest back in 2023. Since November 2026 I've revisited them with a spec-first Claude Code workflow: two got new features and one was rebuilt from scratch, with every change checked by me before it's merged. The code is public to read, except Scheducator, which stays private because it's built for one school.",
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),

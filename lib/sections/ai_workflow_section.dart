@@ -35,9 +35,9 @@ class _AiWorkflowSectionState extends State<AiWorkflowSection> {
   Widget build(BuildContext context) {
     final isMobile = AppLayout.isMobile(context);
     final width = MediaQuery.sizeOf(context).width;
-    // Below 1000px the side-by-side card leaves big gaps around the 16:10
+    // Below 1100px the side-by-side card leaves big gaps around the 16:10
     // screenshot, so it stacks like on mobile.
-    final stackCard = width < 1000;
+    final stackCard = width < 1100;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppLayout.sectionPaddingY),
@@ -107,6 +107,8 @@ class _AiWorkflowSectionState extends State<AiWorkflowSection> {
         onTap: _showGallery,
         onHover: (hovering) => setState(() => _hovering = hovering),
         mouseCursor: SystemMouseCursors.click,
+        // The hover colour is painted square, past the card's round corners.
+        hoverColor: Colors.transparent,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Stack(

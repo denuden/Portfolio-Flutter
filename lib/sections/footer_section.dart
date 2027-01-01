@@ -56,7 +56,7 @@ class FooterSection extends StatelessWidget {
                 children: [
                   //* Left
                   Text(
-                    '© 2026 Von Denuelle Tandoc',
+                    '© ${DateTime.now().year} Von Denuelle Tandoc',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       fontSize: 12.5,
                       color: AppColors.slate,

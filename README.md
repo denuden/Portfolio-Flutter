@@ -1,17 +1,26 @@
-# portfolio
+# Portfolio
 
-A new Flutter project.
+My portfolio site, built with Flutter for the web: my work as an Android developer, my personal projects, and how I build with Claude Code.
 
-## Getting Started
+**[Visit the site](https://denuden.vercel.app)**
 
-This project is a starting point for a Flutter application.
+## What's in it
+- Work highlights and the apps I've helped build, described without client names
+- Personal projects with screenshot and video galleries
+- My AI workflow: a spec-first Claude Code plugin with its own Flowboard
+- My college capstone, skills and contact links
 
-A few resources to get you started if this is your first Flutter project:
+It adapts from phone browsers to desktop.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech stack
+- **Flutter** and **Dart** for the web
+- **google_fonts**, **flutter_svg**, **video_player**, **url_launcher**
+- Deployed by **Vercel** when a pull request is merged
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run it
+```
+flutter pub get
+flutter run -d chrome
+```
+
+Most of the text lives in `lib/asset/info.dart`. Specs are in `docs/spec/`, and notes on how things work are in `docs/notes/`.
